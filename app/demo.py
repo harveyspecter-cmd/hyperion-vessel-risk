@@ -2,6 +2,7 @@
 
 Run from the project folder:  streamlit run app/demo.py
 """
+import base64
 import hashlib
 import html
 import json
@@ -26,9 +27,9 @@ from hyperion.labels import LABELS  # noqa: E402
 
 TASKS = VS.SHOWN_TASKS
 BG, LINE, TEXT, MUTED = "#07111F", "#1C3150", "#E6EDF5", "#8FA3B8"
-TEAL, AMBER, RED, GREEN = "#6E9BFF", "#F4A261", "#EF4444", "#7DD3FC"
-STATUS = {"OK": (GREEN, "rgba(125,211,252,.12)"), "Warning": (AMBER, "rgba(244,162,97,.14)"), "Critical": (RED, "rgba(239,68,68,.15)")}
-BAND = {"Refer": (RED, "rgba(239,68,68,.15)"), "Review": (AMBER, "rgba(244,162,97,.14)"), "Standard": (GREEN, "rgba(125,211,252,.12)")}
+TEAL, AMBER, RED, GREEN = "#6E9BFF", "#FFC857", "#FF8A3D", "#7DD3FC"
+STATUS = {"OK": (GREEN, "rgba(125,211,252,.12)"), "Warning": (AMBER, "rgba(255,200,87,.13)"), "Critical": (RED, "rgba(255,138,61,.15)")}
+BAND = {"Refer": (RED, "rgba(255,138,61,.15)"), "Review": (AMBER, "rgba(255,200,87,.13)"), "Standard": (GREEN, "rgba(125,211,252,.12)")}
 CAVEAT = ("Research preview on public data. Scores rank vessels against public proxies (sanctions designation, port state "
           "detention); they are not loss probabilities, underwriting advice or a sanctions determination. Global Fishing "
           "Watch and OpenSanctions data are licensed for non-commercial use.")
@@ -72,7 +73,7 @@ st.markdown(f"""
   .gauge-t .t {{font-weight: 700; color: #fff; font-size: 14px;}}
   .gauge-t .p {{font-weight: 800; font-size: 28px; color: #fff;}}
   .bar {{position: relative; height: 8px; border-radius: 4px; margin: 12px 0 6px;
-         background: linear-gradient(90deg, rgba(125,211,252,.55) 0 70%, rgba(244,162,97,.7) 70% 85%, rgba(239,68,68,.75) 85% 100%);}}
+         background: linear-gradient(90deg, rgba(125,211,252,.55) 0 70%, rgba(255,200,87,.7) 70% 85%, rgba(255,138,61,.85) 85% 100%);}}
   .bar .dot {{position: absolute; top: -6px; width: 4px; height: 20px; background: #fff; border-radius: 2px; box-shadow: 0 0 10px #fff;}}
   .scale {{display: flex; justify-content: space-between; font-size: 10.5px; color: {MUTED};}}
   .sum {{display: flex; gap: 10px;}}
@@ -144,10 +145,11 @@ if not (OUT / "scores.csv").exists():
 scores, events, metrics, composite = load(OUT)
 fleet = scores[scores.task == "sanctions"]
 
+LOGO = base64.b64encode((ROOT / "app" / "logo_mark.png").read_bytes()).decode() if (ROOT / "app" / "logo_mark.png").exists() else ""
 dots = "".join(f'<i style="top:{12 + (k * 37) % 46}px;animation-duration:{14 + k * 3}s;animation-delay:-{k * 2.3}s"></i>' for k in range(9))
 st.markdown(f"""
 <div class="topbar"><div class="track">{dots}</div>
-  <div class="brand"><div class="sonar"></div><div class="nm">HYPERION</div><div class="sub">Vessel Risk Intelligence for marine underwriting</div></div>
+  <div class="brand"><img src="data:image/png;base64,{LOGO}" style="width:36px;height:36px"><div class="nm">HYPERION</div><div class="sub">Vessel Risk Intelligence for marine underwriting</div></div>
   <div class="meta-r"><span class="pill-preview">RESEARCH PREVIEW</span>Model run <b>22</b> &nbsp;|&nbsp; Saved fleet <b>{scores.imo.nunique():,}</b> vessels</div>
 </div>""", unsafe_allow_html=True)
 
