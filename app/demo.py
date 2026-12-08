@@ -26,9 +26,9 @@ from hyperion.labels import LABELS  # noqa: E402
 
 TASKS = VS.SHOWN_TASKS
 BG, LINE, TEXT, MUTED = "#07111F", "#1C3150", "#E6EDF5", "#8FA3B8"
-TEAL, AMBER, RED, GREEN = "#2DD4BF", "#F59E0B", "#F43F5E", "#22C55E"
-STATUS = {"OK": (GREEN, "rgba(34,197,94,.12)"), "Warning": (AMBER, "rgba(245,158,11,.13)"), "Critical": (RED, "rgba(244,63,94,.14)")}
-BAND = {"Refer": (RED, "rgba(244,63,94,.14)"), "Review": (AMBER, "rgba(245,158,11,.13)"), "Standard": (GREEN, "rgba(34,197,94,.12)")}
+TEAL, AMBER, RED, GREEN = "#6E9BFF", "#F4A261", "#EF4444", "#7DD3FC"
+STATUS = {"OK": (GREEN, "rgba(125,211,252,.12)"), "Warning": (AMBER, "rgba(244,162,97,.14)"), "Critical": (RED, "rgba(239,68,68,.15)")}
+BAND = {"Refer": (RED, "rgba(239,68,68,.15)"), "Review": (AMBER, "rgba(244,162,97,.14)"), "Standard": (GREEN, "rgba(125,211,252,.12)")}
 CAVEAT = ("Research preview on public data. Scores rank vessels against public proxies (sanctions designation, port state "
           "detention); they are not loss probabilities, underwriting advice or a sanctions determination. Global Fishing "
           "Watch and OpenSanctions data are licensed for non-commercial use.")
@@ -37,14 +37,14 @@ st.markdown(f"""
 <style>
   .block-container {{padding-top: .6rem; max-width: 1340px;}}
   #MainMenu, footer, header[data-testid="stHeader"] {{visibility: hidden; height: 0;}}
-  .stApp {{background: radial-gradient(1200px 600px at 85% -10%, rgba(20,184,166,.10), transparent 60%),
-                       radial-gradient(900px 500px at -10% 10%, rgba(96,165,250,.07), transparent 60%), {BG};}}
+  .stApp {{background: radial-gradient(1200px 600px at 85% -10%, rgba(110,155,255,.12), transparent 60%),
+                       radial-gradient(900px 500px at -10% 10%, rgba(139,124,246,.08), transparent 60%), {BG};}}
   .topbar {{position: relative; overflow: hidden; background: linear-gradient(90deg, #0B1A2E, #0E2A3F);
             border: 1px solid {LINE}; border-radius: 12px; margin: 0 0 16px; padding: 14px 22px; display: flex;
             align-items: center; justify-content: space-between;}}
   .brand {{display: flex; align-items: center; gap: 12px; color: #fff; z-index: 2;}}
-  .sonar {{position: relative; margin: 0 10px 0 4px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #2DD4BF 0 22%, #0E7C72 23% 100%);}}
-  .sonar:before, .sonar:after {{content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2DD4BF;
+  .sonar {{position: relative; margin: 0 10px 0 4px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #6E9BFF 0 22%, #3B5BDB 23% 100%);}}
+  .sonar:before, .sonar:after {{content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #6E9BFF;
                                 animation: ping 2.4s cubic-bezier(0,0,.2,1) infinite;}}
   .sonar:after {{animation-delay: 1.2s;}}
   @keyframes ping {{0% {{transform: scale(1); opacity: .8;}} 100% {{transform: scale(1.9); opacity: 0;}}}}
@@ -52,7 +52,7 @@ st.markdown(f"""
   .brand .sub {{color: {MUTED}; font-size: 13px; border-left: 1px solid {LINE}; padding-left: 12px;}}
   .meta-r {{color: {MUTED}; font-size: 12px; z-index: 2;}}
   .meta-r b {{color: {TEXT}; font-weight: 600;}}
-  .pill-preview {{background: rgba(45,212,191,.1); color: {TEAL}; border: 1px solid rgba(45,212,191,.35); border-radius: 999px;
+  .pill-preview {{background: rgba(110,155,255,.12); color: {TEAL}; border: 1px solid rgba(110,155,255,.4); border-radius: 999px;
                   padding: 2px 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; margin-right: 10px;}}
   .track {{position: absolute; inset: 0; z-index: 1; opacity: .45;}}
   .track i {{position: absolute; width: 4px; height: 4px; border-radius: 50%; background: {TEAL}; animation: sail linear infinite;}}
@@ -72,7 +72,7 @@ st.markdown(f"""
   .gauge-t .t {{font-weight: 700; color: #fff; font-size: 14px;}}
   .gauge-t .p {{font-weight: 800; font-size: 28px; color: #fff;}}
   .bar {{position: relative; height: 8px; border-radius: 4px; margin: 12px 0 6px;
-         background: linear-gradient(90deg, rgba(34,197,94,.55) 0 70%, rgba(245,158,11,.6) 70% 85%, rgba(244,63,94,.7) 85% 100%);}}
+         background: linear-gradient(90deg, rgba(125,211,252,.55) 0 70%, rgba(244,162,97,.7) 70% 85%, rgba(239,68,68,.75) 85% 100%);}}
   .bar .dot {{position: absolute; top: -6px; width: 4px; height: 20px; background: #fff; border-radius: 2px; box-shadow: 0 0 10px #fff;}}
   .scale {{display: flex; justify-content: space-between; font-size: 10.5px; color: {MUTED};}}
   .sum {{display: flex; gap: 10px;}}
@@ -90,11 +90,11 @@ st.markdown(f"""
   .tl {{border-left: 2px solid {LINE}; margin-left: 6px; padding-left: 16px;}}
   .tl .e {{position: relative; margin: 0 0 13px;}}
   .tl .e:before {{content: ""; position: absolute; left: -23px; top: 3px; width: 12px; height: 12px; border-radius: 50%;
-                  background: {BG}; border: 2px solid {TEAL}; box-shadow: 0 0 8px rgba(45,212,191,.6);}}
+                  background: {BG}; border: 2px solid {TEAL}; box-shadow: 0 0 8px rgba(110,155,255,.6);}}
   .tl .d {{font-size: 11.5px; color: {MUTED}; font-weight: 700;}}
   .tl .x {{font-size: 13px; color: #D5DFEA;}}
   .kpi {{background: linear-gradient(180deg, rgba(15,34,56,.9), rgba(11,26,44,.9)); border: 1px solid {LINE}; border-radius: 12px; padding: 16px 18px;}}
-  .kpi .v {{font-size: 28px; font-weight: 800; background: linear-gradient(90deg, #5EEAD4, #60A5FA); -webkit-background-clip: text;
+  .kpi .v {{font-size: 28px; font-weight: 800; background: linear-gradient(90deg, #A5B4FC, #8B7CF6); -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;}}
   .kpi .l {{font-size: 12px; color: {MUTED}; margin-top: 2px;}}
   .foot {{color: {MUTED}; font-size: 11.5px; border-top: 1px solid {LINE}; padding-top: 12px; margin-top: 26px;}}
@@ -157,7 +157,7 @@ def ring(value, label):
     c = score_colour(v)
     off = 440 - 440 * v / 100
     return (f'<svg width="170" height="170" viewBox="0 0 170 170"><defs><linearGradient id="g{v}" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="{c}"/></linearGradient>'
+            f'<stop offset="0" stop-color="#A5B4FC"/><stop offset="1" stop-color="{c}"/></linearGradient>'
             '<filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
             f'<circle cx="85" cy="85" r="70" fill="none" stroke="{LINE}" stroke-width="12"/>'
             f'<circle class="ring-arc" cx="85" cy="85" r="70" fill="none" stroke="url(#g{v})" stroke-width="12" stroke-linecap="round" '
@@ -172,7 +172,7 @@ def radar(profile):
     fig = go.Figure()
     fig.add_trace(go.Scatterpolar(r=[50] * len(cats), theta=cats, mode="lines", line=dict(color="rgba(143,163,184,.6)", dash="dot"),
                                   name="Fleet median", hoverinfo="skip"))
-    fig.add_trace(go.Scatterpolar(r=vals, theta=cats, fill="toself", fillcolor="rgba(45,212,191,.22)",
+    fig.add_trace(go.Scatterpolar(r=vals, theta=cats, fill="toself", fillcolor="rgba(110,155,255,.25)",
                                   line=dict(color=TEAL, width=2.5), marker=dict(size=7, color=TEAL), name="This vessel",
                                   hovertemplate="%{theta}: %{r:.0f}th percentile<extra></extra>"))
     fig.update_layout(polar=dict(bgcolor="rgba(0,0,0,0)", radialaxis=dict(range=[0, 100], showticklabels=False, gridcolor=LINE, linecolor=LINE),
@@ -340,9 +340,9 @@ def landing():
                                        (160, 140, TEAL, 1.1), (360, 250, TEAL, 2.6)])
     rings = "".join(f'<circle cx="260" cy="165" r="{r_}" fill="none" stroke="{LINE}" stroke-width="1"/>' for r_ in (40, 80, 120, 140))
     svg = (f'<svg viewBox="0 0 520 320" width="100%" height="300"><defs>'
-           '<radialGradient id="rg"><stop offset="0" stop-color="rgba(45,212,191,.18)"/><stop offset="1" stop-color="rgba(45,212,191,0)"/></radialGradient>'
-           '<linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(45,212,191,0)"/>'
-           '<stop offset="1" stop-color="rgba(45,212,191,.45)"/></linearGradient></defs>'
+           '<radialGradient id="rg"><stop offset="0" stop-color="rgba(110,155,255,.18)"/><stop offset="1" stop-color="rgba(110,155,255,0)"/></radialGradient>'
+           '<linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(110,155,255,0)"/>'
+           '<stop offset="1" stop-color="rgba(110,155,255,.45)"/></linearGradient></defs>'
            f'<circle cx="260" cy="165" r="140" fill="url(#rg)"/>{rings}'
            f'<line x1="120" y1="165" x2="400" y2="165" stroke="{LINE}"/><line x1="260" y1="25" x2="260" y2="305" stroke="{LINE}"/>'
            '<path d="M260 165 L400 165 A140 140 0 0 0 380 95 Z" fill="url(#sw)">'
