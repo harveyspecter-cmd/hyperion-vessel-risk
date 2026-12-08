@@ -1,0 +1,3332 @@
+{
+ "sanctions": {
+  "task": "sanctions",
+  "features": [
+   "n_flags_3y",
+   "n_names_3y",
+   "days_since_identity_change",
+   "n_gaps",
+   "n_gaps_24h",
+   "gap_hours_total",
+   "gap_hours_max",
+   "n_gaps_intentional",
+   "gap_sat_reception_mean",
+   "n_port_visits",
+   "n_port_countries",
+   "n_watch_port_visits",
+   "share_watch_port_visits",
+   "n_india_port_visits",
+   "prior_detentions",
+   "linked_company_sanction_peers",
+   "company_fleet",
+   "company_detentions_other",
+   "company_detention_rate",
+   "detentions_3y",
+   "days_since_last_detention",
+   "n_russia_port_visits",
+   "n_iran_port_visits",
+   "port_stay_hours_median",
+   "n_encounters",
+   "encounters_hours",
+   "n_loitering",
+   "loitering_hours",
+   "other_list_sanctioned_before_t",
+   "imo_number_era",
+   "flag_changes_12m",
+   "n_sts_loitering",
+   "sts_loitering_hours",
+   "port_copresence_designated",
+   "n_port_visits_90d",
+   "n_russia_port_visits_90d",
+   "share_watch_port_visits_90d",
+   "n_gaps_90d",
+   "sts_dark_events",
+   "sts_dark_detections",
+   "flag_at_t"
+  ],
+  "cv_auc_by_candidate": {
+   "logistic_C0.1": 0.9155287286726378,
+   "logistic_C1.0": 0.9163889537523178,
+   "hgb_lr0.03_leaf20": 0.950880872916319,
+   "hgb_lr0.03_leaf60": 0.9509888124750356,
+   "hgb_lr0.08_leaf20": 0.9493501060165752,
+   "hgb_lr0.08_leaf60": 0.949722529055422,
+   "hgb_balanced_lr0.03_leaf20": 0.9473283809485507,
+   "hgb_balanced_lr0.03_leaf60": 0.9468865681933862
+  },
+  "selected": "hgb_lr0.03_leaf60",
+  "layers_dropped_in_training": [],
+  "layer_selection_log": [
+   {
+    "step": "all layers",
+    "cv_auc": 0.9163889537523178
+   }
+  ],
+  "train": {
+   "n": 24320,
+   "positives": 949,
+   "cutoff": "2023-07-01"
+  },
+  "test_time_forward": {
+   "n": 7779,
+   "positives": 336,
+   "base_rate": 0.04319321249517933,
+   "roc_auc": 0.9430193278439953,
+   "roc_auc_ci95": [
+    0.9305497666035952,
+    0.9538692187238291
+   ],
+   "pr_auc": 0.4970527060951424,
+   "brier": 0.029527837395474113,
+   "top_decile_lift": 7.478890880676595,
+   "cutoff": "2025-07-01"
+  },
+  "cutoffs": {
+   "train_oof": {
+    "youden": 0.02919434395214335,
+    "cost": 0.007462061347749634
+   },
+   "cost_ratio": 100,
+   "test": {
+    "youden": {
+     "cutoff": 0.02919434395214335,
+     "tp": 274,
+     "fp": 690,
+     "fn": 62,
+     "tn": 6753,
+     "precision": 0.2842323651452282,
+     "recall": 0.8154761904761905,
+     "f1": 0.4215384615384615,
+     "specificity": 0.9072954453849255,
+     "flagged_share": 0.12392338346831212
+    },
+    "cost": {
+     "cutoff": 0.007462061347749634,
+     "tp": 318,
+     "fp": 1511,
+     "fn": 18,
+     "tn": 5932,
+     "precision": 0.17386550027337344,
+     "recall": 0.9464285714285714,
+     "f1": 0.29376443418013864,
+     "specificity": 0.7969904608356846,
+     "flagged_share": 0.23512019539786605
+    }
+   }
+  },
+  "manager_tree": {
+   "test": {
+    "n": 7779,
+    "positives": 336,
+    "base_rate": 0.04319321249517933,
+    "roc_auc": 0.8482148855108347,
+    "roc_auc_ci95": [
+     0.8220565857074956,
+     0.8700667532347044
+    ],
+    "pr_auc": 0.21355171484448326,
+    "brier": 0.13881823521246342,
+    "top_decile_lift": 6.1082574921860635
+   },
+   "rules": "|--- n_flags_3y <= 1.50\n|   |--- n_russia_port_visits <= 0.50\n|   |   |--- loitering_hours <= 384.83\n|   |   |   |--- class: 0\n|   |   |--- loitering_hours >  384.83\n|   |   |   |--- class: 0\n|   |--- n_russia_port_visits >  0.50\n|   |   |--- n_port_countries <= 9.50\n|   |   |   |--- class: 1\n|   |   |--- n_port_countries >  9.50\n|   |   |   |--- class: 0\n|--- n_flags_3y >  1.50\n|   |--- n_port_visits <= 57.50\n|   |   |--- imo_number_era <= 9437022.00\n|   |   |   |--- class: 1\n|   |   |--- imo_number_era >  9437022.00\n|   |   |   |--- class: 1\n|   |--- n_port_visits >  57.50\n|   |   |--- n_loitering <= 10.50\n|   |   |   |--- class: 0\n|   |   |--- n_loitering >  10.50\n|   |   |   |--- class: 1\n"
+  },
+  "rule_baseline": {
+   "feature": "share_watch_port_visits",
+   "test": {
+    "n": 7779,
+    "positives": 336,
+    "base_rate": 0.04319321249517933,
+    "roc_auc": 0.6646967348675329,
+    "roc_auc_ci95": [
+     0.6387345772247928,
+     0.6922488677825355
+    ],
+    "pr_auc": 0.09238096371544605,
+    "brier": 0.0631888501954138,
+    "top_decile_lift": 3.337194337194337
+   }
+  },
+  "missingness_by_label": [
+   {
+    "feature": "days_since_identity_change",
+    "missing_pos": 0.36264591439688715,
+    "missing_neg": 0.8466606088141754,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": true
+   },
+   {
+    "feature": "n_russia_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.3992217898832685,
+    "zero_neg": 0.834361004738106,
+    "flag": true
+   },
+   {
+    "feature": "n_watch_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.378988326848249,
+    "zero_neg": 0.8007074706302331,
+    "flag": true
+   },
+   {
+    "feature": "share_watch_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.378988326848249,
+    "zero_neg": 0.8007074706302331,
+    "flag": true
+   },
+   {
+    "feature": "n_russia_port_visits_90d",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.5416342412451361,
+    "zero_neg": 0.893295255403388,
+    "flag": true
+   },
+   {
+    "feature": "share_watch_port_visits_90d",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.5330739299610895,
+    "zero_neg": 0.8697345362497566,
+    "flag": true
+   },
+   {
+    "feature": "port_copresence_designated",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.15408560311284047,
+    "zero_neg": 0.4082235347569287,
+    "flag": true
+   },
+   {
+    "feature": "flag_changes_12m",
+    "missing_pos": 0.0,
+    "missing_neg": 0.002336600246641137,
+    "zero_pos": 0.708171206225681,
+    "zero_neg": 0.9370416044655027,
+    "flag": true
+   },
+   {
+    "feature": "n_loitering",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.04824902723735409,
+    "zero_neg": 0.18926461997793212,
+    "flag": false
+   },
+   {
+    "feature": "loitering_hours",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.04824902723735409,
+    "zero_neg": 0.18926461997793212,
+    "flag": false
+   },
+   {
+    "feature": "n_india_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.6287937743190661,
+    "zero_neg": 0.7560524436944246,
+    "flag": false
+   },
+   {
+    "feature": "detentions_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.8793774319066148,
+    "zero_neg": 0.9416174466151749,
+    "flag": false
+   },
+   {
+    "feature": "prior_detentions",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.867704280155642,
+    "zero_neg": 0.9158174855585124,
+    "flag": false
+   },
+   {
+    "feature": "days_since_last_detention",
+    "missing_pos": 0.867704280155642,
+    "missing_neg": 0.9158174855585124,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "company_fleet",
+    "missing_pos": 0.888715953307393,
+    "missing_neg": 0.9240929447653664,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "company_detentions_other",
+    "missing_pos": 0.888715953307393,
+    "missing_neg": 0.9240929447653664,
+    "zero_pos": 0.0023346303501945525,
+    "zero_neg": 0.00038943337444018953,
+    "flag": false
+   },
+   {
+    "feature": "n_sts_loitering",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9431906614785992,
+    "zero_neg": 0.9784189004997729,
+    "flag": false
+   },
+   {
+    "feature": "sts_loitering_hours",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9431906614785992,
+    "zero_neg": 0.9784189004997729,
+    "flag": false
+   },
+   {
+    "feature": "linked_company_sanction_peers",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9058365758754864,
+    "zero_neg": 0.940968390991108,
+    "flag": false
+   },
+   {
+    "feature": "company_detention_rate",
+    "missing_pos": 0.8910505836575876,
+    "missing_neg": 0.9244823781398066,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "other_list_sanctioned_before_t",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9696498054474708,
+    "zero_neg": 0.9989939637826962,
+    "flag": false
+   },
+   {
+    "feature": "n_port_visits_90d",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.05291828793774319,
+    "zero_neg": 0.07236970208346856,
+    "flag": false
+   },
+   {
+    "feature": "n_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0031128404669260703,
+    "zero_neg": 0.016907899006944897,
+    "flag": false
+   },
+   {
+    "feature": "n_port_countries",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0031128404669260703,
+    "zero_neg": 0.016907899006944897,
+    "flag": false
+   },
+   {
+    "feature": "port_stay_hours_median",
+    "missing_pos": 0.0031128404669260703,
+    "missing_neg": 0.016907899006944897,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "n_gaps_24h",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9556420233463035,
+    "zero_neg": 0.945803855390407,
+    "flag": false
+   },
+   {
+    "feature": "n_iran_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.980544747081712,
+    "zero_neg": 0.9719607970403064,
+    "flag": false
+   },
+   {
+    "feature": "n_gaps_90d",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9859922178988327,
+    "zero_neg": 0.9784189004997729,
+    "flag": false
+   },
+   {
+    "feature": "n_gaps",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.933852140077821,
+    "zero_neg": 0.9281495424157851,
+    "flag": false
+   },
+   {
+    "feature": "gap_hours_total",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.933852140077821,
+    "zero_neg": 0.9281495424157851,
+    "flag": false
+   },
+   {
+    "feature": "gap_hours_max",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.933852140077821,
+    "zero_neg": 0.9281495424157851,
+    "flag": false
+   },
+   {
+    "feature": "n_gaps_intentional",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.933852140077821,
+    "zero_neg": 0.9281495424157851,
+    "flag": false
+   },
+   {
+    "feature": "gap_sat_reception_mean",
+    "missing_pos": 0.933852140077821,
+    "missing_neg": 0.9281495424157851,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "sts_dark_events",
+    "missing_pos": 0.10739299610894941,
+    "missing_neg": 0.10832738365677938,
+    "zero_pos": 0.8832684824902723,
+    "zero_neg": 0.8885571493476991,
+    "flag": false
+   },
+   {
+    "feature": "sts_dark_detections",
+    "missing_pos": 0.10739299610894941,
+    "missing_neg": 0.10832738365677938,
+    "zero_pos": 0.8832684824902723,
+    "zero_neg": 0.8885571493476991,
+    "flag": false
+   },
+   {
+    "feature": "flag_at_t",
+    "missing_pos": 0.0,
+    "missing_neg": 0.002531316933861232,
+    "zero_pos": null,
+    "zero_neg": null,
+    "flag": false
+   },
+   {
+    "feature": "n_flags_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0021743363406243913,
+    "flag": false
+   },
+   {
+    "feature": "n_encounters",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9992217898832685,
+    "zero_neg": 0.9994483027195431,
+    "flag": false
+   },
+   {
+    "feature": "encounters_hours",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9992217898832685,
+    "zero_neg": 0.9994483027195431,
+    "flag": false
+   },
+   {
+    "feature": "n_names_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "imo_number_era",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   }
+  ],
+  "vif_train": [
+   {
+    "feature": "n_watch_port_visits",
+    "vif": 866.59492014026
+   },
+   {
+    "feature": "n_russia_port_visits",
+    "vif": 474.23047088966933
+   },
+   {
+    "feature": "n_iran_port_visits",
+    "vif": 402.88043759578267
+   },
+   {
+    "feature": "company_fleet",
+    "vif": 230.61983164493927
+   },
+   {
+    "feature": "company_detentions_other",
+    "vif": 222.50460707216766
+   },
+   {
+    "feature": "encounters_hours",
+    "vif": 126.56512961493566
+   },
+   {
+    "feature": "n_encounters",
+    "vif": 126.49736172663788
+   },
+   {
+    "feature": "gap_hours_total",
+    "vif": 14.57998857822635
+   }
+  ],
+  "test_unseen_owner_groups": {
+   "n": 1909,
+   "positives": 79,
+   "base_rate": 0.04138292299633316,
+   "roc_auc": 0.9506674967143944,
+   "roc_auc_ci95": [
+    0.9328845428914392,
+    0.9667406219144222
+   ],
+   "pr_auc": 0.5014596241312264,
+   "brier": 0.02790188002047373,
+   "top_decile_lift": 7.630912724850099
+  },
+  "calibration": [
+   {
+    "bin": 0,
+    "mean_score": 0.0005516008727461735,
+    "observed_rate": 0.0,
+    "n": 778
+   },
+   {
+    "bin": 1,
+    "mean_score": 0.0007628936450204087,
+    "observed_rate": 0.0,
+    "n": 778
+   },
+   {
+    "bin": 2,
+    "mean_score": 0.00098446999719832,
+    "observed_rate": 0.0,
+    "n": 778
+   },
+   {
+    "bin": 3,
+    "mean_score": 0.001257319214940583,
+    "observed_rate": 0.0038560411311053984,
+    "n": 778
+   },
+   {
+    "bin": 4,
+    "mean_score": 0.001667100288341397,
+    "observed_rate": 0.002570694087403599,
+    "n": 778
+   },
+   {
+    "bin": 5,
+    "mean_score": 0.0023601534089740333,
+    "observed_rate": 0.002574002574002574,
+    "n": 777
+   },
+   {
+    "bin": 6,
+    "mean_score": 0.0036640724274027486,
+    "observed_rate": 0.0038560411311053984,
+    "n": 778
+   },
+   {
+    "bin": 7,
+    "mean_score": 0.006963447665346322,
+    "observed_rate": 0.02313624678663239,
+    "n": 778
+   },
+   {
+    "bin": 8,
+    "mean_score": 0.02180483133319261,
+    "observed_rate": 0.07326478149100257,
+    "n": 778
+   },
+   {
+    "bin": 9,
+    "mean_score": 0.23300683126855973,
+    "observed_rate": 0.3226221079691517,
+    "n": 778
+   }
+  ],
+  "permutation_importance": [
+   {
+    "feature": "flag_at_t",
+    "auc_drop": 0.11555948222362981
+   },
+   {
+    "feature": "imo_number_era",
+    "auc_drop": 0.03659190802479802
+   },
+   {
+    "feature": "n_port_countries",
+    "auc_drop": 0.018211182766805577
+   },
+   {
+    "feature": "loitering_hours",
+    "auc_drop": 0.011575273667172125
+   },
+   {
+    "feature": "n_port_visits",
+    "auc_drop": 0.009541563501660244
+   },
+   {
+    "feature": "share_watch_port_visits",
+    "auc_drop": 0.00814315784086037
+   },
+   {
+    "feature": "port_stay_hours_median",
+    "auc_drop": 0.006834961581031718
+   },
+   {
+    "feature": "days_since_identity_change",
+    "auc_drop": 0.005095471616027902
+   },
+   {
+    "feature": "n_russia_port_visits",
+    "auc_drop": 0.004276869285938245
+   },
+   {
+    "feature": "n_loitering",
+    "auc_drop": 0.0017793164558581377
+   },
+   {
+    "feature": "n_names_3y",
+    "auc_drop": 0.00048575523182539106
+   },
+   {
+    "feature": "company_detentions_other",
+    "auc_drop": 0.00038267019826878637
+   },
+   {
+    "feature": "n_port_visits_90d",
+    "auc_drop": 0.0003589182549279535
+   },
+   {
+    "feature": "company_detention_rate",
+    "auc_drop": 0.00013347472537317273
+   },
+   {
+    "feature": "company_fleet",
+    "auc_drop": 0.0001188396895773547
+   },
+   {
+    "feature": "n_russia_port_visits_90d",
+    "auc_drop": 0.00011588069326888828
+   },
+   {
+    "feature": "n_flags_3y",
+    "auc_drop": 0.00011124226662315718
+   },
+   {
+    "feature": "n_watch_port_visits",
+    "auc_drop": 0.00010036595586779829
+   },
+   {
+    "feature": "n_gaps_90d",
+    "auc_drop": 9.300845153332737e-05
+   },
+   {
+    "feature": "share_watch_port_visits_90d",
+    "auc_drop": 6.557775602518134e-05
+   },
+   {
+    "feature": "gap_hours_max",
+    "auc_drop": 3.2468986519784694e-05
+   },
+   {
+    "feature": "n_gaps_24h",
+    "auc_drop": 1.535479165470921e-05
+   },
+   {
+    "feature": "days_since_last_detention",
+    "auc_drop": 3.838697913738365e-06
+   },
+   {
+    "feature": "detentions_3y",
+    "auc_drop": 2.8790234352982224e-06
+   },
+   {
+    "feature": "n_gaps_intentional",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "n_encounters",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "encounters_hours",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "other_list_sanctioned_before_t",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "n_sts_loitering",
+    "auc_drop": -8.876988925310413e-06
+   },
+   {
+    "feature": "gap_hours_total",
+    "auc_drop": -1.5754656020661173e-05
+   },
+   {
+    "feature": "sts_loitering_hours",
+    "auc_drop": -1.927346244150474e-05
+   },
+   {
+    "feature": "gap_sat_reception_mean",
+    "auc_drop": -2.1032865651937628e-05
+   },
+   {
+    "feature": "n_gaps",
+    "auc_drop": -2.207251300361257e-05
+   },
+   {
+    "feature": "sts_dark_detections",
+    "auc_drop": -2.503150931201237e-05
+   },
+   {
+    "feature": "sts_dark_events",
+    "auc_drop": -4.630429358356558e-05
+   },
+   {
+    "feature": "flag_changes_12m",
+    "auc_drop": -7.237545024725289e-05
+   },
+   {
+    "feature": "prior_detentions",
+    "auc_drop": -0.0004541659469107229
+   },
+   {
+    "feature": "port_copresence_designated",
+    "auc_drop": -0.0004999104303819779
+   },
+   {
+    "feature": "n_iran_port_visits",
+    "auc_drop": -0.00064042276859686
+   },
+   {
+    "feature": "linked_company_sanction_peers",
+    "auc_drop": -0.0007283129562452029
+   },
+   {
+    "feature": "n_india_port_visits",
+    "auc_drop": -0.0007986890846624517
+   }
+  ],
+  "source_ablation": {
+   "AIS behaviour (GFW)": {
+    "roc_auc_without": 0.9124213066927698,
+    "auc_contribution": 0.030598021151225563
+   },
+   "Encounters and loitering (GFW)": {
+    "roc_auc_without": 0.9347377369596233,
+    "auc_contribution": 0.008281590884372081
+   },
+   "Other sanctions lists (OpenSanctions)": {
+    "roc_auc_without": 0.9430193278439953,
+    "auc_contribution": 0.0
+   },
+   "Identity history (GFW)": {
+    "roc_auc_without": 0.9339707971056217,
+    "auc_contribution": 0.009048530738373639
+   },
+   "Ownership network": {
+    "roc_auc_without": 0.9451945899950737,
+    "auc_contribution": -0.0021752621510783277
+   },
+   "Company performance (PSC links)": {
+    "roc_auc_without": 0.9431232925791571,
+    "auc_contribution": -0.00010396473516172122
+   },
+   "Inspection and sanction history": {
+    "roc_auc_without": 0.9425206969795845,
+    "auc_contribution": 0.0004986308644108206
+   },
+   "Vessel facts (IMO number era)": {
+    "roc_auc_without": 0.9265699074873803,
+    "auc_contribution": 0.016449420356615008
+   },
+   "Co-location with designated vessels": {
+    "roc_auc_without": 0.9452365757535045,
+    "auc_contribution": -0.002217247909509168
+   },
+   "Satellite: dark vessels at transfer hubs": {
+    "roc_auc_without": 0.9448471078610136,
+    "auc_contribution": -0.0018277800170182212
+   }
+  },
+  "test_india_calling": {
+   "n": 1879,
+   "positives": 108,
+   "base_rate": 0.05747738158594997,
+   "roc_auc": 0.9526319091536483,
+   "roc_auc_ci95": [
+    0.9373911233571972,
+    0.9667541558226668
+   ],
+   "pr_auc": 0.588563809940771,
+   "brier": 0.03592595292228882,
+   "top_decile_lift": 7.163943355119826
+  },
+  "precision_at_50": 0.76,
+  "target_auc": 0.8,
+  "target_met": true,
+  "audit": {
+   "availability": [
+    {
+     "source": "gaps",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "port_visits",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "encounters",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "loitering",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar",
+     "available_positives": 0.14963119072708114,
+     "available_others": 0.28638055710068033,
+     "dropped": true
+    },
+    {
+     "source": "news",
+     "available_positives": 0.003161222339304531,
+     "available_others": 0.008685978349236232,
+     "dropped": false
+    },
+    {
+     "source": "presence",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar_sts",
+     "available_positives": 0.9030558482613277,
+     "available_others": 0.8920456976594925,
+     "dropped": false
+    }
+   ],
+   "dropped_sources": [
+    "sar"
+   ],
+   "seed_spread": 0.00080835187069761,
+   "strong_features": [],
+   "fetch_timing": {
+    "fetch_time_auc": 0.8505578907634531,
+    "core_days": [
+     "2026-11-11",
+     "2026-11-27"
+    ],
+    "core_rows": 6029,
+    "core_positives": 329,
+    "full_auc": 0.9430193278439953,
+    "core_auc": 0.9380643097104463
+   },
+   "null_auc": [
+    {
+     "mean": 0.5820263566598209,
+     "min": 0.49126196394183097,
+     "max": 0.6561094476753485,
+     "reps": 20,
+     "sd0": 0.01610109925733554,
+     "positives": 336
+    }
+   ]
+  },
+  "rolling_folds": [
+   {
+    "test_cutoff": "2025-01-01",
+    "train_cutoffs": [
+     "2023-07-01",
+     "2024-01-01"
+    ],
+    "selected": "hgb_lr0.08_leaf20",
+    "dropped": [
+     "Satellite: dark vessels at transfer hubs"
+    ],
+    "test": {
+     "n": 8051,
+     "positives": 606,
+     "base_rate": 0.07527015277605266,
+     "roc_auc": 0.9203204135054205,
+     "roc_auc_ci95": [
+      0.9088521626861303,
+      0.9312889254594449
+     ],
+     "pr_auc": 0.5684520497114111,
+     "brier": 0.05990843215238533,
+     "top_decile_lift": 6.551968923600435,
+     "cutoff": "2025-01-01"
+    },
+    "unseen_owner": {
+     "n": 1955,
+     "positives": 153,
+     "base_rate": 0.0782608695652174,
+     "roc_auc": 0.9129616330438947,
+     "roc_auc_ci95": [
+      0.8933327646596065,
+      0.9310641571717518
+     ],
+     "pr_auc": 0.4778787796009243,
+     "brier": 0.06851587739674558,
+     "top_decile_lift": 5.635327635327635
+    },
+    "cutoffs": {
+     "train_oof": {
+      "youden": 0.00985769134125788,
+      "cost": 0.004333948546805423
+     },
+     "cost_ratio": 100,
+     "test": {
+      "youden": {
+       "cutoff": 0.00985769134125788,
+       "tp": 491,
+       "fp": 866,
+       "fn": 115,
+       "tn": 6579,
+       "precision": 0.36182756079587325,
+       "recall": 0.8102310231023102,
+       "f1": 0.500254712175242,
+       "specificity": 0.8836803223640027,
+       "flagged_share": 0.16855049062228294
+      },
+      "cost": {
+       "cutoff": 0.004333948546805423,
+       "tp": 537,
+       "fp": 1569,
+       "fn": 69,
+       "tn": 5876,
+       "precision": 0.254985754985755,
+       "recall": 0.8861386138613861,
+       "f1": 0.3960176991150443,
+       "specificity": 0.7892545332437878,
+       "flagged_share": 0.26158241212271766
+      }
+     }
+    }
+   },
+   {
+    "test_cutoff": "2025-07-01",
+    "train_cutoffs": [
+     "2023-07-01",
+     "2024-01-01",
+     "2024-07-01"
+    ],
+    "selected": "hgb_lr0.03_leaf60",
+    "dropped": [],
+    "test": {
+     "n": 7779,
+     "positives": 336,
+     "base_rate": 0.04319321249517933,
+     "roc_auc": 0.9430193278439953,
+     "roc_auc_ci95": [
+      0.9305497666035952,
+      0.9538692187238291
+     ],
+     "pr_auc": 0.4970527060951424,
+     "brier": 0.029527837395474113,
+     "top_decile_lift": 7.478890880676595,
+     "cutoff": "2025-07-01"
+    },
+    "unseen_owner": {
+     "n": 1909,
+     "positives": 79,
+     "base_rate": 0.04138292299633316,
+     "roc_auc": 0.9506674967143944,
+     "roc_auc_ci95": [
+      0.9328845428914392,
+      0.9667406219144222
+     ],
+     "pr_auc": 0.5014596241312264,
+     "brier": 0.02790188002047373,
+     "top_decile_lift": 7.630912724850099
+    },
+    "cutoffs": {
+     "train_oof": {
+      "youden": 0.02919434395214335,
+      "cost": 0.007462061347749634
+     },
+     "cost_ratio": 100,
+     "test": {
+      "youden": {
+       "cutoff": 0.02919434395214335,
+       "tp": 274,
+       "fp": 690,
+       "fn": 62,
+       "tn": 6753,
+       "precision": 0.2842323651452282,
+       "recall": 0.8154761904761905,
+       "f1": 0.4215384615384615,
+       "specificity": 0.9072954453849255,
+       "flagged_share": 0.12392338346831212
+      },
+      "cost": {
+       "cutoff": 0.007462061347749634,
+       "tp": 318,
+       "fp": 1511,
+       "fn": 18,
+       "tn": 5932,
+       "precision": 0.17386550027337344,
+       "recall": 0.9464285714285714,
+       "f1": 0.29376443418013864,
+       "specificity": 0.7969904608356846,
+       "flagged_share": 0.23512019539786605
+      }
+     }
+    }
+   }
+  ],
+  "test_pooled_raw": {
+   "n": 15830,
+   "positives": 942,
+   "base_rate": 0.05950726468730259,
+   "roc_auc": 0.9215263778463055,
+   "roc_auc_ci95": [
+    0.9113155121793877,
+    0.9309098088477465
+   ],
+   "pr_auc": 0.4935127080366199,
+   "brier": 0.04497914304221399,
+   "top_decile_lift": 6.815286624203822
+  },
+  "test_pooled": {
+   "n": 15830,
+   "positives": 942,
+   "base_rate": 0.05950726468730259,
+   "roc_auc": 0.9266262402584735,
+   "roc_auc_ci95": [
+    0.9177857664616735,
+    0.935911471901037
+   ],
+   "pr_auc": 0.5238824303248258,
+   "brier": 0.2856357792254701,
+   "top_decile_lift": 6.8789808917197455
+  },
+  "test_pooled_tree": {
+   "n": 15830,
+   "positives": 942,
+   "base_rate": 0.05950726468730259,
+   "roc_auc": 0.8723531669159449,
+   "roc_auc_ci95": [
+    0.8606044844919354,
+    0.8850638796552389
+   ],
+   "pr_auc": 0.2581627410640837,
+   "brier": 0.1369774477408311,
+   "top_decile_lift": 5.424628450106157
+  },
+  "test_pooled_rule": {
+   "n": 15830,
+   "positives": 942,
+   "base_rate": 0.05950726468730259,
+   "roc_auc": 0.7285185863363646,
+   "roc_auc_ci95": [
+    0.7105426509820868,
+    0.7485751108253429
+   ],
+   "pr_auc": 0.15027396288787787,
+   "brier": 0.07206190807267365,
+   "top_decile_lift": 4.0021231422505315
+  },
+  "audit_summary": {
+   "null_auc": [
+    {
+     "mean": 0.5198692391065836,
+     "min": 0.3991940899932841,
+     "max": 0.6160126959640222,
+     "reps": 20,
+     "sd0": 0.012195303052032272,
+     "positives": 606
+    },
+    {
+     "mean": 0.5820263566598209,
+     "min": 0.49126196394183097,
+     "max": 0.6561094476753485,
+     "reps": 20,
+     "sd0": 0.01610109925733554,
+     "positives": 336
+    }
+   ],
+   "strong_features": [],
+   "seed_spread": 0.00973733966683421,
+   "dropped_sources": [
+    "sar"
+   ],
+   "fetch_timing": [
+    {
+     "fetch_time_auc": 0.8134801525820816,
+     "core_days": [
+      "2026-11-11",
+      "2026-11-27"
+     ],
+     "core_rows": 6336,
+     "core_positives": 595,
+     "full_auc": 0.9203204135054205,
+     "core_auc": 0.9158172309160556
+    },
+    {
+     "fetch_time_auc": 0.8505578907634531,
+     "core_days": [
+      "2026-11-11",
+      "2026-11-27"
+     ],
+     "core_rows": 6029,
+     "core_positives": 329,
+     "full_auc": 0.9430193278439953,
+     "core_auc": 0.9380643097104463
+    }
+   ],
+   "availability": [
+    {
+     "source": "gaps",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "port_visits",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "encounters",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "loitering",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar",
+     "available_positives": 0.14963119072708114,
+     "available_others": 0.28638055710068033,
+     "dropped": true
+    },
+    {
+     "source": "news",
+     "available_positives": 0.003161222339304531,
+     "available_others": 0.008685978349236232,
+     "dropped": false
+    },
+    {
+     "source": "presence",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar_sts",
+     "available_positives": 0.9030558482613277,
+     "available_others": 0.8920456976594925,
+     "dropped": false
+    }
+   ],
+   "design": {
+    "errors": [],
+    "warnings": []
+   },
+   "rule_margin": {
+    "margin": 0.19810765392210894,
+    "ci95": [
+     0.17678794332950698,
+     0.21972799882900576
+    ]
+   },
+   "verdict": {
+    "status": "VALID WITH CAUTIONS",
+    "fails": [],
+    "cautions": [
+     "A2 label-shuffle mean AUC 0.582 is +5.1 noise widths from 0.5 (336 positives); with rare outcomes a tree fitted to random labels scores dense and sparse parts of the data differently, so this is read as a caution",
+     "A1 source 'sar' was removed: its availability differed by outcome in training rows"
+    ]
+   }
+  },
+  "lockbox_closed_reason": "outcome window not yet complete",
+  "pooled_confusion": {
+   "youden": {
+    "tp": 765,
+    "fp": 1556,
+    "fn": 177,
+    "tn": 13332,
+    "precision": 0.3295993106419647,
+    "recall": 0.8121019108280255,
+    "f1": 0.4688936561446522,
+    "flagged_share": 0.14662034112444725
+   },
+   "cost": {
+    "tp": 855,
+    "fp": 3080,
+    "fn": 87,
+    "tn": 11808,
+    "precision": 0.21728081321473952,
+    "recall": 0.9076433121019108,
+    "f1": 0.35062538445765834,
+    "flagged_share": 0.24857864813644978
+   }
+  },
+  "settings": {
+   "population": "non-fishing vessels (GFW cargo, bunker, other non-fishing and insufficient-data classes; GFW has no tanker class) seen in AIS presence in the configured areas (arabian_sea_north, arabian_sea_south, bay_of_bengal, persian_gulf, red_sea_gulf_of_aden, malacca_singapore, baltic_gulf_of_finland, black_sea_east, east_med_greece, gibraltar_ceuta, gulf_of_guinea_lome, yellow_sea_shandong) on any sample day in the 12 months before each cutoff",
+   "label_source": "multi",
+   "us_authority_regex": "OFAC|Foreign Assets|Treasury",
+   "eu_authority_regex": "European|EU ",
+   "exclude_features": [
+    "log_gt",
+    "log_dwt",
+    "age_years",
+    "owner_fleet_size",
+    "owner_peers_sanctioned",
+    "owner_peers_other_list"
+   ],
+   "train_cutoff": "2023-07-01",
+   "test_cutoff": "2025-01-01",
+   "rolling_start": "2023-07-01",
+   "step_months": 6,
+   "test_from": "2025-01-01",
+   "score_cutoff": "2026-01-01",
+   "horizon_days": 365,
+   "lookback_days": 365,
+   "tankers_only": false,
+   "event_span": [
+    "2017-10-03",
+    "2026-11-05"
+   ],
+   "drop": [
+    "log_gt",
+    "log_dwt",
+    "age_years",
+    "owner_fleet_size",
+    "owner_peers_sanctioned",
+    "owner_peers_other_list",
+    "sar_gaps_checked",
+    "sar_dark_detections",
+    "sar_any_dark"
+   ],
+   "excluded_features": [
+    "log_gt",
+    "log_dwt",
+    "age_years",
+    "owner_fleet_size",
+    "owner_peers_sanctioned",
+    "owner_peers_other_list"
+   ],
+   "id_check": {
+    "designated_share_missing_ids": 0.838,
+    "other_share_missing_ids": 0.636
+   },
+   "first_seen_check": {
+    "since": "2024-01-01",
+    "vessels_with_both": 215,
+    "median_lag_days": 1.0,
+    "share_within_days": 0.3488372093023256,
+    "window_days": 30,
+    "accepted": false
+   },
+   "first_seen_dates_used": false,
+   "fetch_check": {
+    "chosen": 11333,
+    "complete": 11333,
+    "complete_share_designated": 1.0,
+    "complete_share_other": 1.0
+   },
+   "identity_source": "AIS presence frame",
+   "test_kind": "rolling forward in time over half-year cutoffs (primary result: pooled folds)"
+  },
+  "gfw_match_rate_train": 1.0
+ },
+ "detention": {
+  "task": "detention",
+  "features": [
+   "log_gt",
+   "log_dwt",
+   "n_flags_3y",
+   "n_names_3y",
+   "days_since_identity_change",
+   "sar_gaps_checked",
+   "sar_dark_detections",
+   "sar_any_dark",
+   "prior_detentions",
+   "sanctioned_before_t",
+   "linked_company_sanction_peers",
+   "detentions_3y",
+   "days_since_last_detention",
+   "n_encounters",
+   "encounters_hours",
+   "n_loitering",
+   "loitering_hours",
+   "other_list_sanctioned_before_t",
+   "imo_number_era",
+   "flag_at_t"
+  ],
+  "cv_auc_by_candidate": {
+   "logistic_C0.1": 0.5968128705964423,
+   "logistic_C1.0": 0.6014780258109522,
+   "hgb_lr0.03_leaf20": 0.6481295779560516,
+   "hgb_lr0.03_leaf60": 0.6504185559818625,
+   "hgb_lr0.08_leaf20": 0.6472575863271713,
+   "hgb_lr0.08_leaf60": 0.6575797872340425,
+   "hgb_balanced_lr0.03_leaf20": 0.6667138995465643,
+   "hgb_balanced_lr0.03_leaf60": 0.6551164108824555
+  },
+  "selected": "hgb_balanced_lr0.03_leaf20",
+  "layers_dropped_in_training": [
+   "AIS behaviour (GFW)",
+   "Company performance (PSC links)"
+  ],
+  "layer_selection_log": [
+   {
+    "step": "all layers",
+    "cv_auc": 0.5485808336239972
+   },
+   {
+    "step": "drop AIS behaviour (GFW)",
+    "cv_auc": 0.5753836763167073
+   },
+   {
+    "step": "drop Company performance (PSC links)",
+    "cv_auc": 0.6014780258109522
+   }
+  ],
+  "train": {
+   "n": 1999,
+   "positives": 47,
+   "cutoff": "2025-11-02"
+  },
+  "test_time_forward": {
+   "n": 994,
+   "positives": 31,
+   "base_rate": 0.03118712273641851,
+   "roc_auc": 0.6059022543797943,
+   "roc_auc_ci95": [
+    0.49300090349373954,
+    0.7129021021452059
+   ],
+   "pr_auc": 0.0827020212539302,
+   "brier": 0.03680221433695961,
+   "top_decile_lift": 1.6194200065167808,
+   "cutoff": "2026-07-24"
+  },
+  "cutoffs": {
+   "train_oof": {
+    "youden": 0.013630568313891677,
+    "cost": 0.0008867512577088811
+   },
+   "cost_ratio": 100,
+   "test": {
+    "youden": {
+     "cutoff": 0.013630568313891677,
+     "tp": 12,
+     "fp": 253,
+     "fn": 19,
+     "tn": 710,
+     "precision": 0.045283018867924525,
+     "recall": 0.3870967741935484,
+     "f1": 0.08108108108108107,
+     "specificity": 0.7372793354101765,
+     "flagged_share": 0.2665995975855131
+    },
+    "cost": {
+     "cutoff": 0.0008867512577088811,
+     "tp": 27,
+     "fp": 836,
+     "fn": 4,
+     "tn": 127,
+     "precision": 0.031286210892236384,
+     "recall": 0.8709677419354839,
+     "f1": 0.06040268456375839,
+     "specificity": 0.13187954309449637,
+     "flagged_share": 0.8682092555331992
+    }
+   }
+  },
+  "manager_tree": {
+   "test": {
+    "n": 994,
+    "positives": 31,
+    "base_rate": 0.03118712273641851,
+    "roc_auc": 0.6114125883495796,
+    "roc_auc_ci95": [
+     0.5235573098040548,
+     0.7159386194943428
+    ],
+    "pr_auc": 0.047357660401877,
+    "brier": 0.23154774091218863,
+    "top_decile_lift": 2.267188009123493
+   },
+   "rules": "|--- imo_number_era <= 9623693.50\n|   |--- log_dwt <= 12.08\n|   |   |--- days_since_identity_change <= 4293.00\n|   |   |   |--- class: 1\n|   |   |--- days_since_identity_change >  4293.00\n|   |   |   |--- class: 0\n|   |--- log_dwt >  12.08\n|   |   |--- imo_number_era <= 9430271.00\n|   |   |   |--- class: 0\n|   |   |--- imo_number_era >  9430271.00\n|   |   |   |--- class: 0\n|--- imo_number_era >  9623693.50\n|   |--- log_gt <= 8.67\n|   |   |--- class: 1\n|   |--- log_gt >  8.67\n|   |   |--- imo_number_era <= 9870302.50\n|   |   |   |--- class: 0\n|   |   |--- imo_number_era >  9870302.50\n|   |   |   |--- class: 0\n"
+  },
+  "rule_baseline": {
+   "feature": "share_watch_port_visits",
+   "test": {
+    "n": 994,
+    "positives": 31,
+    "base_rate": 0.03118712273641851,
+    "roc_auc": 0.5052256054667873,
+    "roc_auc_ci95": [
+     0.4530767606548857,
+     0.5836094472879164
+    ],
+    "pr_auc": 0.037114415671572,
+    "brier": 0.03796941623350732,
+    "top_decile_lift": 1.2955360052134246
+   }
+  },
+  "missingness_by_label": [
+   {
+    "feature": "prior_detentions",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.6666666666666666,
+    "zero_neg": 0.8329331046312178,
+    "flag": false
+   },
+   {
+    "feature": "days_since_last_detention",
+    "missing_pos": 0.6666666666666666,
+    "missing_neg": 0.8329331046312178,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "days_since_identity_change",
+    "missing_pos": 0.6282051282051282,
+    "missing_neg": 0.7728987993138936,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "detentions_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.7435897435897436,
+    "zero_neg": 0.8874785591766724,
+    "flag": false
+   },
+   {
+    "feature": "n_loitering",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.1794871794871795,
+    "zero_neg": 0.08130360205831903,
+    "flag": false
+   },
+   {
+    "feature": "loitering_hours",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.1794871794871795,
+    "zero_neg": 0.08130360205831903,
+    "flag": false
+   },
+   {
+    "feature": "linked_company_sanction_peers",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.7307692307692307,
+    "zero_neg": 0.7845626072041166,
+    "flag": false
+   },
+   {
+    "feature": "flag_at_t",
+    "missing_pos": 0.05128205128205128,
+    "missing_neg": 0.0061749571183533445,
+    "zero_pos": null,
+    "zero_neg": null,
+    "flag": false
+   },
+   {
+    "feature": "n_flags_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.15384615384615385,
+    "zero_neg": 0.1753001715265866,
+    "flag": false
+   },
+   {
+    "feature": "log_dwt",
+    "missing_pos": 0.05128205128205128,
+    "missing_neg": 0.029845626072041165,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "n_names_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.15384615384615385,
+    "zero_neg": 0.17495711835334476,
+    "flag": false
+   },
+   {
+    "feature": "sar_gaps_checked",
+    "missing_pos": 0.34615384615384615,
+    "missing_neg": 0.33276157804459694,
+    "zero_pos": 0.6410256410256411,
+    "zero_neg": 0.6562607204116638,
+    "flag": false
+   },
+   {
+    "feature": "other_list_sanctioned_before_t",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9871794871794872,
+    "zero_neg": 0.9969125214408233,
+    "flag": false
+   },
+   {
+    "feature": "n_encounters",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 1.0,
+    "zero_neg": 0.9917667238421956,
+    "flag": false
+   },
+   {
+    "feature": "encounters_hours",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 1.0,
+    "zero_neg": 0.9917667238421956,
+    "flag": false
+   },
+   {
+    "feature": "sanctioned_before_t",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9871794871794872,
+    "zero_neg": 0.9927958833619211,
+    "flag": false
+   },
+   {
+    "feature": "sar_dark_detections",
+    "missing_pos": 0.9871794871794872,
+    "missing_neg": 0.9890222984562608,
+    "zero_pos": 0.01282051282051282,
+    "zero_neg": 0.010291595197255575,
+    "flag": false
+   },
+   {
+    "feature": "sar_any_dark",
+    "missing_pos": 0.9871794871794872,
+    "missing_neg": 0.9890222984562608,
+    "zero_pos": 0.01282051282051282,
+    "zero_neg": 0.010291595197255575,
+    "flag": false
+   },
+   {
+    "feature": "log_gt",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "imo_number_era",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   }
+  ],
+  "vif_train": [
+   {
+    "feature": "sar_any_dark",
+    "vif": 384.2830740284552
+   },
+   {
+    "feature": "sar_dark_detections",
+    "vif": 382.6183893261174
+   },
+   {
+    "feature": "n_flags_3y",
+    "vif": 9.85685887483551
+   },
+   {
+    "feature": "n_names_3y",
+    "vif": 9.261768215490436
+   },
+   {
+    "feature": "detentions_3y",
+    "vif": 6.634852021644716
+   },
+   {
+    "feature": "prior_detentions",
+    "vif": 5.964717325847933
+   },
+   {
+    "feature": "log_dwt",
+    "vif": 4.179848112569761
+   },
+   {
+    "feature": "log_gt",
+    "vif": 4.170230765239427
+   }
+  ],
+  "test_unseen_owner_groups": {
+   "n": 241,
+   "positives": 7,
+   "base_rate": 0.029045643153526972,
+   "roc_auc": 0.7533577533577533,
+   "roc_auc_ci95": [
+    0.543133554357847,
+    0.9300028309196018
+   ],
+   "pr_auc": 0.1096232779453148,
+   "brier": 0.034086606267683325,
+   "top_decile_lift": 2.8690476190476186
+  },
+  "calibration": [
+   {
+    "bin": 0,
+    "mean_score": 0.0005907125175686486,
+    "observed_rate": 0.04,
+    "n": 100
+   },
+   {
+    "bin": 1,
+    "mean_score": 0.000956175961939681,
+    "observed_rate": 0.0,
+    "n": 99
+   },
+   {
+    "bin": 2,
+    "mean_score": 0.001361401193778092,
+    "observed_rate": 0.030303030303030304,
+    "n": 99
+   },
+   {
+    "bin": 3,
+    "mean_score": 0.0020965648431255216,
+    "observed_rate": 0.02,
+    "n": 100
+   },
+   {
+    "bin": 4,
+    "mean_score": 0.003026764241849237,
+    "observed_rate": 0.010101010101010102,
+    "n": 99
+   },
+   {
+    "bin": 5,
+    "mean_score": 0.0046337749891688885,
+    "observed_rate": 0.020202020202020204,
+    "n": 99
+   },
+   {
+    "bin": 6,
+    "mean_score": 0.008228987540534994,
+    "observed_rate": 0.03,
+    "n": 100
+   },
+   {
+    "bin": 7,
+    "mean_score": 0.016092107002051714,
+    "observed_rate": 0.06060606060606061,
+    "n": 99
+   },
+   {
+    "bin": 8,
+    "mean_score": 0.03541668718026051,
+    "observed_rate": 0.050505050505050504,
+    "n": 99
+   },
+   {
+    "bin": 9,
+    "mean_score": 0.22054459133455548,
+    "observed_rate": 0.05,
+    "n": 100
+   }
+  ],
+  "permutation_importance": [
+   {
+    "feature": "flag_at_t",
+    "auc_drop": 0.07443138043077743
+   },
+   {
+    "feature": "n_loitering",
+    "auc_drop": 0.0263290121595819
+   },
+   {
+    "feature": "log_gt",
+    "auc_drop": 0.012648645027300408
+   },
+   {
+    "feature": "prior_detentions",
+    "auc_drop": 0.004059893478042453
+   },
+   {
+    "feature": "n_flags_3y",
+    "auc_drop": 0.002485512343817997
+   },
+   {
+    "feature": "sar_gaps_checked",
+    "auc_drop": 0.0005761565001842107
+   },
+   {
+    "feature": "sar_dark_detections",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "sar_any_dark",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "sanctioned_before_t",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "n_encounters",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "encounters_hours",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "other_list_sanctioned_before_t",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "linked_company_sanction_peers",
+    "auc_drop": -0.00014738887214020834
+   },
+   {
+    "feature": "detentions_3y",
+    "auc_drop": -0.000154088366328331
+   },
+   {
+    "feature": "n_names_3y",
+    "auc_drop": -0.00043546712223230255
+   },
+   {
+    "feature": "loitering_hours",
+    "auc_drop": -0.00302817137306135
+   },
+   {
+    "feature": "days_since_last_detention",
+    "auc_drop": -0.005902254379794325
+   },
+   {
+    "feature": "imo_number_era",
+    "auc_drop": -0.008796435869091956
+   },
+   {
+    "feature": "days_since_identity_change",
+    "auc_drop": -0.010826382608113149
+   },
+   {
+    "feature": "log_dwt",
+    "auc_drop": -0.012842930358757942
+   }
+  ],
+  "baseline_age_size_only_auc": 0.5965564599872709,
+  "source_ablation": {
+   "Encounters and loitering (GFW)": {
+    "roc_auc_without": 0.6032894516464007,
+    "auc_contribution": 0.0026128027333935933
+   },
+   "Other sanctions lists (OpenSanctions)": {
+    "roc_auc_without": 0.6059022543797943,
+    "auc_contribution": 0.0
+   },
+   "Satellite SAR (GFW)": {
+    "roc_auc_without": 0.616889424848424,
+    "auc_contribution": -0.010987170468629737
+   },
+   "Identity history (GFW)": {
+    "roc_auc_without": 0.5574984088701302,
+    "auc_contribution": 0.048403845509664034
+   },
+   "Ownership network": {
+    "roc_auc_without": 0.6288480219743409,
+    "auc_contribution": -0.022945767594546584
+   },
+   "Inspection and sanction history": {
+    "roc_auc_without": 0.639600710146384,
+    "auc_contribution": -0.0336984557665897
+   },
+   "Vessel facts (IMO number era)": {
+    "roc_auc_without": 0.5905771614243125,
+    "auc_contribution": 0.01532509295548179
+   }
+  },
+  "test_india_calling": {
+   "n": 290,
+   "positives": 8,
+   "base_rate": 0.027586206896551724,
+   "roc_auc": 0.625,
+   "roc_auc_ci95": [
+    0.3454538690476191,
+    0.8842956488933602
+   ],
+   "pr_auc": 0.11099712640809838,
+   "brier": 0.02756310209469032,
+   "top_decile_lift": 2.5
+  },
+  "precision_at_50": 0.08,
+  "target_auc": 0.8,
+  "target_met": false,
+  "audit": {
+   "availability": [
+    {
+     "source": "gaps",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "port_visits",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "encounters",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "loitering",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar",
+     "available_positives": 0.6595744680851063,
+     "available_others": 0.6639344262295082,
+     "dropped": false
+    },
+    {
+     "source": "news",
+     "available_positives": 0.02127659574468085,
+     "available_others": 0.018442622950819672,
+     "dropped": false
+    },
+    {
+     "source": "sar_sts",
+     "available_positives": 0.23404255319148937,
+     "available_others": 0.17469262295081966,
+     "dropped": true
+    }
+   ],
+   "dropped_sources": [
+    "sar_sts"
+   ],
+   "seed_spread": 0.02739143704220437,
+   "strong_features": [],
+   "fetch_timing": {
+    "fetch_time_auc": 0.4753961075938766,
+    "core_days": [
+     "2026-11-11",
+     "2026-11-09",
+     "2026-11-10"
+    ],
+    "core_rows": 994,
+    "core_positives": 31,
+    "full_auc": 0.6059022543797943,
+    "core_auc": 0.6059022543797943
+   },
+   "null_auc": [
+    {
+     "mean": 0.5297306803336349,
+     "min": 0.42568586071751585,
+     "max": 0.6137071651090343,
+     "reps": 20,
+     "sd0": 0.05270197939533774,
+     "positives": 31
+    }
+   ]
+  },
+  "settings": {
+   "mode": "inspection",
+   "test_fraction": 0.33,
+   "train_cutoff": "2025-11-02",
+   "test_cutoff": "2026-07-24",
+   "score_cutoff": "2026-11-02",
+   "horizon_days": 0,
+   "lookback_days": 365,
+   "tankers_only": false,
+   "event_span": [
+    "2019-01-02",
+    "2026-11-06"
+   ],
+   "drop": [],
+   "fetch_check": {
+    "chosen": 3000,
+    "complete": 2993,
+    "complete_share_designated": 1.0,
+    "complete_share_other": 0.998
+   },
+   "inspections": 20469,
+   "detentions_in_window": 1915,
+   "detentions_matching_inspection_date": 468,
+   "test_kind": "per inspection, forward in time: train on inspections before 2026-07-24, test on inspections from 2026-07-24"
+  },
+  "audit_summary": {
+   "null_auc": [
+    {
+     "mean": 0.5297306803336349,
+     "min": 0.42568586071751585,
+     "max": 0.6137071651090343,
+     "reps": 20,
+     "sd0": 0.05270197939533774,
+     "positives": 31
+    }
+   ],
+   "strong_features": [],
+   "seed_spread": 0.02739143704220437,
+   "dropped_sources": [
+    "sar_sts"
+   ],
+   "fetch_timing": [
+    {
+     "fetch_time_auc": 0.4753961075938766,
+     "core_days": [
+      "2026-11-11",
+      "2026-11-09",
+      "2026-11-10"
+     ],
+     "core_rows": 994,
+     "core_positives": 31,
+     "full_auc": 0.6059022543797943,
+     "core_auc": 0.6059022543797943
+    }
+   ],
+   "availability": [
+    {
+     "source": "gaps",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "port_visits",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "encounters",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "loitering",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar",
+     "available_positives": 0.6595744680851063,
+     "available_others": 0.6639344262295082,
+     "dropped": false
+    },
+    {
+     "source": "news",
+     "available_positives": 0.02127659574468085,
+     "available_others": 0.018442622950819672,
+     "dropped": false
+    },
+    {
+     "source": "sar_sts",
+     "available_positives": 0.23404255319148937,
+     "available_others": 0.17469262295081966,
+     "dropped": true
+    }
+   ],
+   "design": {
+    "errors": [],
+    "warnings": []
+   },
+   "rule_margin": {
+    "margin": 0.10067664891300698,
+    "ci95": [
+     -0.018800949448550992,
+     0.21728583734406706
+    ]
+   },
+   "verdict": {
+    "status": "VALID WITH CAUTIONS",
+    "fails": [],
+    "cautions": [
+     "A6 the model's margin over the one-feature rule is 0.101 (95% interval -0.019 to 0.217), not shown to be above zero",
+     "A1 source 'sar_sts' was removed: its availability differed by outcome in training rows"
+    ]
+   }
+  },
+  "gfw_match_rate_train": 1.0
+ },
+ "detention_ais": {
+  "task": "detention_ais",
+  "features": [
+   "log_gt",
+   "n_flags_3y",
+   "n_names_3y",
+   "days_since_identity_change",
+   "n_gaps",
+   "n_gaps_24h",
+   "gap_hours_total",
+   "gap_hours_max",
+   "n_gaps_intentional",
+   "gap_sat_reception_mean",
+   "n_port_visits",
+   "n_port_countries",
+   "n_watch_port_visits",
+   "share_watch_port_visits",
+   "n_india_port_visits",
+   "prior_detentions",
+   "sanctioned_before_t",
+   "owner_fleet_size",
+   "owner_peers_sanctioned",
+   "linked_company_sanction_peers",
+   "company_fleet",
+   "company_detentions_other",
+   "company_detention_rate",
+   "detentions_3y",
+   "days_since_last_detention",
+   "n_russia_port_visits",
+   "n_iran_port_visits",
+   "port_stay_hours_median",
+   "n_encounters",
+   "encounters_hours",
+   "n_loitering",
+   "loitering_hours",
+   "other_list_sanctioned_before_t",
+   "owner_peers_other_list",
+   "imo_number_era",
+   "flag_changes_12m",
+   "n_sts_loitering",
+   "sts_loitering_hours",
+   "n_port_visits_90d",
+   "n_russia_port_visits_90d",
+   "share_watch_port_visits_90d",
+   "n_gaps_90d",
+   "sts_dark_events",
+   "sts_dark_detections",
+   "flag_at_t"
+  ],
+  "cv_auc_by_candidate": {
+   "logistic_C0.1": 0.7822060147757725,
+   "logistic_C1.0": 0.7786801575894025,
+   "hgb_lr0.03_leaf20": 0.7845638928122793,
+   "hgb_lr0.03_leaf60": 0.7855587475955814,
+   "hgb_lr0.08_leaf20": 0.7846679336482296,
+   "hgb_lr0.08_leaf60": 0.7813661564250592,
+   "hgb_balanced_lr0.03_leaf20": 0.774806856992313,
+   "hgb_balanced_lr0.03_leaf60": 0.7705449745211628
+  },
+  "selected": "hgb_lr0.03_leaf60",
+  "layers_dropped_in_training": [],
+  "layer_selection_log": [
+   {
+    "step": "all layers",
+    "cv_auc": 0.7786801575894025
+   }
+  ],
+  "train": {
+   "n": 23501,
+   "positives": 417,
+   "cutoff": "2023-07-01"
+  },
+  "test_time_forward": {
+   "n": 6066,
+   "positives": 103,
+   "base_rate": 0.016979887899769206,
+   "roc_auc": 0.7931898812906125,
+   "roc_auc_ci95": [
+    0.7482564181182855,
+    0.8337637119555739
+   ],
+   "pr_auc": 0.08432547299627183,
+   "brier": 0.016234243933826328,
+   "top_decile_lift": 4.081707199846198,
+   "cutoff": "2025-07-01"
+  },
+  "cutoffs": {
+   "train_oof": {
+    "youden": 0.014646883060319067,
+    "cost": 0.009559883248351645
+   },
+   "cost_ratio": 100,
+   "test": {
+    "youden": {
+     "cutoff": 0.014646883060319067,
+     "tp": 72,
+     "fp": 1609,
+     "fn": 31,
+     "tn": 4354,
+     "precision": 0.04283164782867341,
+     "recall": 0.6990291262135923,
+     "f1": 0.08071748878923767,
+     "specificity": 0.7301693778299514,
+     "flagged_share": 0.27711836465545664
+    },
+    "cost": {
+     "cutoff": 0.009559883248351645,
+     "tp": 91,
+     "fp": 2625,
+     "fn": 12,
+     "tn": 3338,
+     "precision": 0.03350515463917526,
+     "recall": 0.883495145631068,
+     "f1": 0.06456190138346932,
+     "specificity": 0.5597853429481805,
+     "flagged_share": 0.4477415100560501
+    }
+   }
+  },
+  "manager_tree": {
+   "test": {
+    "n": 6066,
+    "positives": 103,
+    "base_rate": 0.016979887899769206,
+    "roc_auc": 0.710794234348059,
+    "roc_auc_ci95": [
+     0.6607279915362942,
+     0.7565935860981954
+    ],
+    "pr_auc": 0.048970416070138426,
+    "brier": 0.20044692716987564,
+    "top_decile_lift": 3.6929731808132265
+   },
+   "rules": "|--- prior_detentions <= 0.50\n|   |--- n_port_countries <= 1.50\n|   |   |--- log_gt <= 10.30\n|   |   |   |--- class: 0\n|   |   |--- log_gt >  10.30\n|   |   |   |--- class: 0\n|   |--- n_port_countries >  1.50\n|   |   |--- imo_number_era <= 9530488.50\n|   |   |   |--- class: 1\n|   |   |--- imo_number_era >  9530488.50\n|   |   |   |--- class: 0\n|--- prior_detentions >  0.50\n|   |--- days_since_last_detention <= 588.50\n|   |   |--- port_stay_hours_median <= 117.78\n|   |   |   |--- class: 1\n|   |   |--- port_stay_hours_median >  117.78\n|   |   |   |--- class: 0\n|   |--- days_since_last_detention >  588.50\n|   |   |--- loitering_hours <= 13.97\n|   |   |   |--- class: 0\n|   |   |--- loitering_hours >  13.97\n|   |   |   |--- class: 1\n"
+  },
+  "rule_baseline": {
+   "feature": "share_watch_port_visits",
+   "test": {
+    "n": 6066,
+    "positives": 103,
+    "base_rate": 0.016979887899769206,
+    "roc_auc": 0.6263023271338302,
+    "roc_auc_ci95": [
+     0.5845780829708792,
+     0.6707618586151908
+    ],
+    "pr_auc": 0.024622624649440494,
+    "brier": 0.04585346448494818,
+    "top_decile_lift": 2.138037104681342
+   }
+  },
+  "missingness_by_label": [
+   {
+    "feature": "prior_detentions",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.6192307692307693,
+    "zero_neg": 0.9057734017282335,
+    "flag": true
+   },
+   {
+    "feature": "days_since_last_detention",
+    "missing_pos": 0.6192307692307693,
+    "missing_neg": 0.9057734017282335,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": true
+   },
+   {
+    "feature": "detentions_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.6711538461538461,
+    "zero_neg": 0.936447825937274,
+    "flag": true
+   },
+   {
+    "feature": "n_russia_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.6115384615384616,
+    "zero_neg": 0.8482803731882811,
+    "flag": true
+   },
+   {
+    "feature": "company_fleet",
+    "missing_pos": 0.6942307692307692,
+    "missing_neg": 0.9151375357179743,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": true
+   },
+   {
+    "feature": "company_detentions_other",
+    "missing_pos": 0.6942307692307692,
+    "missing_neg": 0.9151375357179743,
+    "zero_pos": 0.007692307692307693,
+    "zero_neg": 0.0003098426687781871,
+    "flag": true
+   },
+   {
+    "feature": "n_watch_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.5980769230769231,
+    "zero_neg": 0.8134747133955313,
+    "flag": true
+   },
+   {
+    "feature": "share_watch_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.5980769230769231,
+    "zero_neg": 0.8134747133955313,
+    "flag": true
+   },
+   {
+    "feature": "company_detention_rate",
+    "missing_pos": 0.7019230769230769,
+    "missing_neg": 0.9154473783867525,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": true
+   },
+   {
+    "feature": "n_russia_port_visits_90d",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.75,
+    "zero_neg": 0.9058078286914312,
+    "flag": false
+   },
+   {
+    "feature": "share_watch_port_visits_90d",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.7326923076923076,
+    "zero_neg": 0.8810548421523737,
+    "flag": false
+   },
+   {
+    "feature": "linked_company_sanction_peers",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.7980769230769231,
+    "zero_neg": 0.9315591971632182,
+    "flag": false
+   },
+   {
+    "feature": "n_loitering",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.07307692307692308,
+    "zero_neg": 0.18094811856646126,
+    "flag": false
+   },
+   {
+    "feature": "loitering_hours",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.07307692307692308,
+    "zero_neg": 0.18094811856646126,
+    "flag": false
+   },
+   {
+    "feature": "days_since_identity_change",
+    "missing_pos": 0.7538461538461538,
+    "missing_neg": 0.8486590697834544,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "owner_fleet_size",
+    "missing_pos": 0.698076923076923,
+    "missing_neg": 0.6094261025234964,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "owner_peers_sanctioned",
+    "missing_pos": 0.698076923076923,
+    "missing_neg": 0.6094261025234964,
+    "zero_pos": 0.3019230769230769,
+    "zero_neg": 0.3893689537645884,
+    "flag": false
+   },
+   {
+    "feature": "owner_peers_other_list",
+    "missing_pos": 0.698076923076923,
+    "missing_neg": 0.6094261025234964,
+    "zero_pos": 0.3019230769230769,
+    "zero_neg": 0.3892656728749957,
+    "flag": false
+   },
+   {
+    "feature": "log_gt",
+    "missing_pos": 0.19038461538461537,
+    "missing_neg": 0.24515440492994112,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "n_india_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.7153846153846154,
+    "zero_neg": 0.7595276620649293,
+    "flag": false
+   },
+   {
+    "feature": "n_port_visits_90d",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.026923076923076925,
+    "zero_neg": 0.0647571177746411,
+    "flag": false
+   },
+   {
+    "feature": "n_gaps_24h",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9230769230769231,
+    "zero_neg": 0.942300409680862,
+    "flag": false
+   },
+   {
+    "feature": "flag_changes_12m",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0016180672702860882,
+    "zero_pos": 0.9288461538461539,
+    "zero_neg": 0.9474988811236961,
+    "flag": false
+   },
+   {
+    "feature": "sts_dark_events",
+    "missing_pos": 0.12692307692307692,
+    "missing_neg": 0.109133473336317,
+    "zero_pos": 0.8711538461538462,
+    "zero_neg": 0.889317313319792,
+    "flag": false
+   },
+   {
+    "feature": "sts_dark_detections",
+    "missing_pos": 0.12692307692307692,
+    "missing_neg": 0.109133473336317,
+    "zero_pos": 0.8711538461538462,
+    "zero_neg": 0.889317313319792,
+    "flag": false
+   },
+   {
+    "feature": "n_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.01260026853031294,
+    "flag": false
+   },
+   {
+    "feature": "n_port_countries",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.01260026853031294,
+    "flag": false
+   },
+   {
+    "feature": "port_stay_hours_median",
+    "missing_pos": 0.0,
+    "missing_neg": 0.01260026853031294,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "n_iran_port_visits",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9826923076923076,
+    "zero_neg": 0.9712879126932213,
+    "flag": false
+   },
+   {
+    "feature": "n_gaps",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9153846153846154,
+    "zero_neg": 0.9238475574069611,
+    "flag": false
+   },
+   {
+    "feature": "gap_hours_total",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9153846153846154,
+    "zero_neg": 0.9238475574069611,
+    "flag": false
+   },
+   {
+    "feature": "gap_hours_max",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9153846153846154,
+    "zero_neg": 0.9238475574069611,
+    "flag": false
+   },
+   {
+    "feature": "n_gaps_intentional",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9153846153846154,
+    "zero_neg": 0.9238475574069611,
+    "flag": false
+   },
+   {
+    "feature": "gap_sat_reception_mean",
+    "missing_pos": 0.9153846153846154,
+    "missing_neg": 0.9238475574069611,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "n_sts_loitering",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.975,
+    "zero_neg": 0.9833373498123731,
+    "flag": false
+   },
+   {
+    "feature": "sts_loitering_hours",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.975,
+    "zero_neg": 0.9833373498123731,
+    "flag": false
+   },
+   {
+    "feature": "n_gaps_90d",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9730769230769231,
+    "zero_neg": 0.9766929459152408,
+    "flag": false
+   },
+   {
+    "feature": "flag_at_t",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0018246290494715461,
+    "zero_pos": null,
+    "zero_neg": null,
+    "flag": false
+   },
+   {
+    "feature": "n_flags_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0014803594174957826,
+    "flag": false
+   },
+   {
+    "feature": "other_list_sanctioned_before_t",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9942307692307693,
+    "zero_neg": 0.9932178882500775,
+    "flag": false
+   },
+   {
+    "feature": "n_encounters",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 1.0,
+    "zero_neg": 0.999345887699246,
+    "flag": false
+   },
+   {
+    "feature": "encounters_hours",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 1.0,
+    "zero_neg": 0.999345887699246,
+    "flag": false
+   },
+   {
+    "feature": "sanctioned_before_t",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.9942307692307693,
+    "zero_neg": 0.993906427514029,
+    "flag": false
+   },
+   {
+    "feature": "n_names_3y",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   },
+   {
+    "feature": "imo_number_era",
+    "missing_pos": 0.0,
+    "missing_neg": 0.0,
+    "zero_pos": 0.0,
+    "zero_neg": 0.0,
+    "flag": false
+   }
+  ],
+  "vif_train": [
+   {
+    "feature": "n_watch_port_visits",
+    "vif": 478.9985349673163
+   },
+   {
+    "feature": "n_russia_port_visits",
+    "vif": 322.2612246795903
+   },
+   {
+    "feature": "company_fleet",
+    "vif": 228.60154370529153
+   },
+   {
+    "feature": "company_detentions_other",
+    "vif": 225.20858547886894
+   },
+   {
+    "feature": "owner_peers_sanctioned",
+    "vif": 196.10884382732561
+   },
+   {
+    "feature": "owner_peers_other_list",
+    "vif": 195.9255480437434
+   },
+   {
+    "feature": "n_iran_port_visits",
+    "vif": 159.15957711884639
+   },
+   {
+    "feature": "encounters_hours",
+    "vif": 124.0705680957361
+   }
+  ],
+  "test_unseen_owner_groups": {
+   "n": 1728,
+   "positives": 30,
+   "base_rate": 0.017361111111111112,
+   "roc_auc": 0.8052807224185315,
+   "roc_auc_ci95": [
+    0.7398319664277674,
+    0.8631469142630072
+   ],
+   "pr_auc": 0.06546585991210818,
+   "brier": 0.017017609182392483,
+   "top_decile_lift": 4.01860465116279
+  },
+  "calibration": [
+   {
+    "bin": 0,
+    "mean_score": 0.004677116187958317,
+    "observed_rate": 0.0032948929159802307,
+    "n": 607
+   },
+   {
+    "bin": 1,
+    "mean_score": 0.004970548797578621,
+    "observed_rate": 0.0,
+    "n": 607
+   },
+   {
+    "bin": 2,
+    "mean_score": 0.005463922006336062,
+    "observed_rate": 0.006600660066006601,
+    "n": 606
+   },
+   {
+    "bin": 3,
+    "mean_score": 0.006695393264754301,
+    "observed_rate": 0.004942339373970346,
+    "n": 607
+   },
+   {
+    "bin": 4,
+    "mean_score": 0.008233415308149904,
+    "observed_rate": 0.0016501650165016502,
+    "n": 606
+   },
+   {
+    "bin": 5,
+    "mean_score": 0.009610571437329228,
+    "observed_rate": 0.016474464579901153,
+    "n": 607
+   },
+   {
+    "bin": 6,
+    "mean_score": 0.011910593957389646,
+    "observed_rate": 0.013201320132013201,
+    "n": 606
+   },
+   {
+    "bin": 7,
+    "mean_score": 0.01605837611196735,
+    "observed_rate": 0.018121911037891267,
+    "n": 607
+   },
+   {
+    "bin": 8,
+    "mean_score": 0.023951684637407537,
+    "observed_rate": 0.036303630363036306,
+    "n": 606
+   },
+   {
+    "bin": 9,
+    "mean_score": 0.06730168664032915,
+    "observed_rate": 0.06919275123558484,
+    "n": 607
+   }
+  ],
+  "permutation_importance": [
+   {
+    "feature": "flag_at_t",
+    "auc_drop": 0.16208040196095988
+   },
+   {
+    "feature": "imo_number_era",
+    "auc_drop": 0.04230766099685927
+   },
+   {
+    "feature": "days_since_last_detention",
+    "auc_drop": 0.02943702996960216
+   },
+   {
+    "feature": "log_gt",
+    "auc_drop": 0.01227260664062697
+   },
+   {
+    "feature": "port_stay_hours_median",
+    "auc_drop": 0.009183980826748784
+   },
+   {
+    "feature": "n_port_visits",
+    "auc_drop": 0.007593102448920442
+   },
+   {
+    "feature": "n_port_countries",
+    "auc_drop": 0.0063990074716415045
+   },
+   {
+    "feature": "n_russia_port_visits",
+    "auc_drop": 0.0031853387149558543
+   },
+   {
+    "feature": "n_port_visits_90d",
+    "auc_drop": 0.0021522690898078565
+   },
+   {
+    "feature": "n_loitering",
+    "auc_drop": 0.0020496948007860507
+   },
+   {
+    "feature": "n_india_port_visits",
+    "auc_drop": 0.001091846320920764
+   },
+   {
+    "feature": "company_detentions_other",
+    "auc_drop": 0.0009073754170134008
+   },
+   {
+    "feature": "company_fleet",
+    "auc_drop": 0.0005679033652507659
+   },
+   {
+    "feature": "gap_sat_reception_mean",
+    "auc_drop": 0.00036666237916989087
+   },
+   {
+    "feature": "gap_hours_max",
+    "auc_drop": 0.00034289119472998843
+   },
+   {
+    "feature": "n_russia_port_visits_90d",
+    "auc_drop": 0.0002979538871584975
+   },
+   {
+    "feature": "linked_company_sanction_peers",
+    "auc_drop": 0.00021524319061396734
+   },
+   {
+    "feature": "owner_fleet_size",
+    "auc_drop": 0.00016949180138365884
+   },
+   {
+    "feature": "sts_dark_events",
+    "auc_drop": 0.00015125637222419553
+   },
+   {
+    "feature": "n_gaps_90d",
+    "auc_drop": 4.8030817875299725e-05
+   },
+   {
+    "feature": "company_detention_rate",
+    "auc_drop": 1.8235429159441095e-05
+   },
+   {
+    "feature": "n_gaps_24h",
+    "auc_drop": 2.442244976719188e-06
+   },
+   {
+    "feature": "n_flags_3y",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "n_gaps",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "gap_hours_total",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "n_gaps_intentional",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "sanctioned_before_t",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "owner_peers_sanctioned",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "n_iran_port_visits",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "n_encounters",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "encounters_hours",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "other_list_sanctioned_before_t",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "owner_peers_other_list",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "n_sts_loitering",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "sts_loitering_hours",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "sts_dark_detections",
+    "auc_drop": 0.0
+   },
+   {
+    "feature": "detentions_3y",
+    "auc_drop": -6.70803286935806e-05
+   },
+   {
+    "feature": "loitering_hours",
+    "auc_drop": -8.319914553989172e-05
+   },
+   {
+    "feature": "n_names_3y",
+    "auc_drop": -9.052588046998267e-05
+   },
+   {
+    "feature": "share_watch_port_visits",
+    "auc_drop": -9.345657444206345e-05
+   },
+   {
+    "feature": "flag_changes_12m",
+    "auc_drop": -0.00010908694229301296
+   },
+   {
+    "feature": "share_watch_port_visits_90d",
+    "auc_drop": -0.00014506935161651136
+   },
+   {
+    "feature": "n_watch_port_visits",
+    "auc_drop": -0.00040801772744221144
+   },
+   {
+    "feature": "prior_detentions",
+    "auc_drop": -0.0006007922642705
+   },
+   {
+    "feature": "days_since_identity_change",
+    "auc_drop": -0.000825153169464099
+   }
+  ],
+  "baseline_age_size_only_auc": 0.5629154869266626,
+  "source_ablation": {
+   "AIS behaviour (GFW)": {
+    "roc_auc_without": 0.7794669067664839,
+    "auc_contribution": 0.013722974524128628
+   },
+   "Encounters and loitering (GFW)": {
+    "roc_auc_without": 0.7927706292362775,
+    "auc_contribution": 0.00041925205433501755
+   },
+   "Other sanctions lists (OpenSanctions)": {
+    "roc_auc_without": 0.7931898812906125,
+    "auc_contribution": 0.0
+   },
+   "Identity history (GFW)": {
+    "roc_auc_without": 0.7706617995437887,
+    "auc_contribution": 0.022528081746823858
+   },
+   "Ownership network": {
+    "roc_auc_without": 0.7888980427848756,
+    "auc_contribution": 0.004291838505736889
+   },
+   "Company performance (PSC links)": {
+    "roc_auc_without": 0.7907313546807253,
+    "auc_contribution": 0.0024585266098872127
+   },
+   "Inspection and sanction history": {
+    "roc_auc_without": 0.7781708887655103,
+    "auc_contribution": 0.015018992525102193
+   },
+   "Vessel facts (IMO number era)": {
+    "roc_auc_without": 0.7861773818808216,
+    "auc_contribution": 0.007012499409790873
+   },
+   "Satellite: dark vessels at transfer hubs": {
+    "roc_auc_without": 0.7891308701393219,
+    "auc_contribution": 0.004059011151290592
+   }
+  },
+  "test_india_calling": {
+   "n": 1471,
+   "positives": 26,
+   "base_rate": 0.017675050985723997,
+   "roc_auc": 0.7405509715198296,
+   "roc_auc_ci95": [
+    0.6461177120343735,
+    0.8255681829332149
+   ],
+   "pr_auc": 0.040449560870603515,
+   "brier": 0.017395700569057343,
+   "top_decile_lift": 2.3092621664050235
+  },
+  "precision_at_50": 0.18,
+  "target_auc": 0.8,
+  "target_met": false,
+  "audit": {
+   "availability": [
+    {
+     "source": "gaps",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "port_visits",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "encounters",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "loitering",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar",
+     "available_positives": 0.45323741007194246,
+     "available_others": 0.34647374805059783,
+     "dropped": true
+    },
+    {
+     "source": "news",
+     "available_positives": 0.03357314148681055,
+     "available_others": 0.009747010916652227,
+     "dropped": false
+    },
+    {
+     "source": "presence",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar_sts",
+     "available_positives": 0.86810551558753,
+     "available_others": 0.8914832784612718,
+     "dropped": false
+    }
+   ],
+   "dropped_sources": [
+    "sar"
+   ],
+   "seed_spread": 0.012453682868988292,
+   "strong_features": [],
+   "fetch_timing": {
+    "fetch_time_auc": 0.4645475578364315,
+    "core_days": [
+     "2026-11-11",
+     "2026-11-10"
+    ],
+    "core_rows": 5327,
+    "core_positives": 98,
+    "full_auc": 0.7931898812906125,
+    "core_auc": 0.7944567385187007
+   },
+   "null_auc": [
+    {
+     "mean": 0.5204355255466966,
+     "min": 0.41267508861278857,
+     "max": 0.5905869365944358,
+     "reps": 20,
+     "sd0": 0.028690978328168918,
+     "positives": 103
+    }
+   ]
+  },
+  "rolling_folds": [
+   {
+    "test_cutoff": "2025-01-01",
+    "train_cutoffs": [
+     "2023-07-01",
+     "2024-01-01",
+     "2024-07-01"
+    ],
+    "selected": "hgb_lr0.03_leaf60",
+    "dropped": [],
+    "test": {
+     "n": 5992,
+     "positives": 115,
+     "base_rate": 0.019192256341789053,
+     "roc_auc": 0.7752395114336654,
+     "roc_auc_ci95": [
+      0.7329934977170985,
+      0.8207114009749944
+     ],
+     "pr_auc": 0.13945258768771068,
+     "brier": 0.017699118353055435,
+     "top_decile_lift": 4.697220004355084,
+     "cutoff": "2025-01-01"
+    },
+    "unseen_owner": {
+     "n": 1669,
+     "positives": 30,
+     "base_rate": 0.017974835230677052,
+     "roc_auc": 0.733496034167175,
+     "roc_auc_ci95": [
+      0.6413555489905616,
+      0.8218159523819191
+     ],
+     "pr_auc": 0.09663921023430541,
+     "brier": 0.017132446203889994,
+     "top_decile_lift": 3.686546184738956
+    },
+    "cutoffs": {
+     "train_oof": {
+      "youden": 0.016314648583992845,
+      "cost": 0.008796138218966075
+     },
+     "cost_ratio": 100,
+     "test": {
+      "youden": {
+       "cutoff": 0.016314648583992845,
+       "tp": 70,
+       "fp": 1246,
+       "fn": 45,
+       "tn": 4631,
+       "precision": 0.05319148936170213,
+       "recall": 0.6086956521739131,
+       "f1": 0.0978336827393431,
+       "specificity": 0.7879870682320912,
+       "flagged_share": 0.21962616822429906
+      },
+      "cost": {
+       "cutoff": 0.008796138218966075,
+       "tp": 82,
+       "fp": 2230,
+       "fn": 33,
+       "tn": 3647,
+       "precision": 0.03546712802768166,
+       "recall": 0.7130434782608696,
+       "f1": 0.06757313555830244,
+       "specificity": 0.620554704781351,
+       "flagged_share": 0.38584779706275035
+      }
+     }
+    }
+   },
+   {
+    "test_cutoff": "2025-07-01",
+    "train_cutoffs": [
+     "2023-07-01",
+     "2024-01-01",
+     "2024-07-01",
+     "2025-01-01"
+    ],
+    "selected": "hgb_lr0.03_leaf60",
+    "dropped": [],
+    "test": {
+     "n": 6066,
+     "positives": 103,
+     "base_rate": 0.016979887899769206,
+     "roc_auc": 0.7931898812906125,
+     "roc_auc_ci95": [
+      0.7482564181182855,
+      0.8337637119555739
+     ],
+     "pr_auc": 0.08432547299627183,
+     "brier": 0.016234243933826328,
+     "top_decile_lift": 4.081707199846198,
+     "cutoff": "2025-07-01"
+    },
+    "unseen_owner": {
+     "n": 1728,
+     "positives": 30,
+     "base_rate": 0.017361111111111112,
+     "roc_auc": 0.8052807224185315,
+     "roc_auc_ci95": [
+      0.7398319664277674,
+      0.8631469142630072
+     ],
+     "pr_auc": 0.06546585991210818,
+     "brier": 0.017017609182392483,
+     "top_decile_lift": 4.01860465116279
+    },
+    "cutoffs": {
+     "train_oof": {
+      "youden": 0.014646883060319067,
+      "cost": 0.009559883248351645
+     },
+     "cost_ratio": 100,
+     "test": {
+      "youden": {
+       "cutoff": 0.014646883060319067,
+       "tp": 72,
+       "fp": 1609,
+       "fn": 31,
+       "tn": 4354,
+       "precision": 0.04283164782867341,
+       "recall": 0.6990291262135923,
+       "f1": 0.08071748878923767,
+       "specificity": 0.7301693778299514,
+       "flagged_share": 0.27711836465545664
+      },
+      "cost": {
+       "cutoff": 0.009559883248351645,
+       "tp": 91,
+       "fp": 2625,
+       "fn": 12,
+       "tn": 3338,
+       "precision": 0.03350515463917526,
+       "recall": 0.883495145631068,
+       "f1": 0.06456190138346932,
+       "specificity": 0.5597853429481805,
+       "flagged_share": 0.4477415100560501
+      }
+     }
+    }
+   }
+  ],
+  "test_pooled_raw": {
+   "n": 12058,
+   "positives": 218,
+   "base_rate": 0.018079283463260907,
+   "roc_auc": 0.7740043082072898,
+   "roc_auc_ci95": [
+    0.7414437995479659,
+    0.8021947932482295
+   ],
+   "pr_auc": 0.11113438903506903,
+   "brier": 0.016962186173005364,
+   "top_decile_lift": 4.406593322928166
+  },
+  "test_pooled": {
+   "n": 12058,
+   "positives": 218,
+   "base_rate": 0.018079283463260907,
+   "roc_auc": 0.783698549466898,
+   "roc_auc_ci95": [
+    0.752920151419215,
+    0.8145648479745617
+   ],
+   "pr_auc": 0.10688189108276382,
+   "brier": 0.32331963713157785,
+   "top_decile_lift": 4.406593322928166
+  },
+  "test_pooled_tree": {
+   "n": 12058,
+   "positives": 218,
+   "base_rate": 0.018079283463260907,
+   "roc_auc": 0.6906658737292339,
+   "roc_auc_ci95": [
+    0.6558934734513491,
+    0.725831197805049
+   ],
+   "pr_auc": 0.059818556360382455,
+   "brier": 0.19760369979987275,
+   "top_decile_lift": 3.5344550610986327
+  },
+  "test_pooled_rule": {
+   "n": 12058,
+   "positives": 218,
+   "base_rate": 0.018079283463260907,
+   "roc_auc": 0.6170243925117779,
+   "roc_auc_ci95": [
+    0.5803126406571972,
+    0.6502024374670708
+   ],
+   "pr_auc": 0.025020192364201853,
+   "brier": 0.04683623818633211,
+   "top_decile_lift": 2.203296661464083
+  },
+  "audit_summary": {
+   "null_auc": [
+    {
+     "mean": 0.5103222214824186,
+     "min": 0.4366602303748585,
+     "max": 0.5968536150505657,
+     "reps": 20,
+     "sd0": 0.027183460998265237,
+     "positives": 115
+    },
+    {
+     "mean": 0.5204355255466966,
+     "min": 0.41267508861278857,
+     "max": 0.5905869365944358,
+     "reps": 20,
+     "sd0": 0.028690978328168918,
+     "positives": 103
+    }
+   ],
+   "strong_features": [],
+   "seed_spread": 0.024483047673882874,
+   "dropped_sources": [
+    "sar"
+   ],
+   "fetch_timing": [
+    {
+     "fetch_time_auc": 0.41941836636556656,
+     "core_days": [
+      "2026-11-11",
+      "2026-11-10",
+      "2026-11-09"
+     ],
+     "core_rows": 5967,
+     "core_positives": 115,
+     "full_auc": 0.7752395114336654,
+     "core_auc": 0.7754628666527981
+    },
+    {
+     "fetch_time_auc": 0.4645475578364315,
+     "core_days": [
+      "2026-11-11",
+      "2026-11-10"
+     ],
+     "core_rows": 5327,
+     "core_positives": 98,
+     "full_auc": 0.7931898812906125,
+     "core_auc": 0.7944567385187007
+    }
+   ],
+   "availability": [
+    {
+     "source": "gaps",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "port_visits",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "encounters",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "loitering",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar",
+     "available_positives": 0.45323741007194246,
+     "available_others": 0.34647374805059783,
+     "dropped": true
+    },
+    {
+     "source": "news",
+     "available_positives": 0.03357314148681055,
+     "available_others": 0.009747010916652227,
+     "dropped": false
+    },
+    {
+     "source": "presence",
+     "available_positives": 1.0,
+     "available_others": 1.0,
+     "dropped": false
+    },
+    {
+     "source": "sar_sts",
+     "available_positives": 0.86810551558753,
+     "available_others": 0.8914832784612718,
+     "dropped": false
+    }
+   ],
+   "design": {
+    "errors": [],
+    "warnings": []
+   },
+   "rule_margin": {
+    "margin": 0.1666741569551201,
+    "ci95": [
+     0.13069126844294113,
+     0.2042894647004066
+    ]
+   },
+   "verdict": {
+    "status": "VALID WITH CAUTIONS",
+    "fails": [],
+    "cautions": [
+     "A1 source 'sar' was removed: its availability differed by outcome in training rows"
+    ]
+   }
+  },
+  "lockbox_closed_reason": "only 15 positives among 1,562 lock-box vessels, below the pre-registered 30",
+  "pooled_confusion": {
+   "youden": {
+    "tp": 142,
+    "fp": 2855,
+    "fn": 76,
+    "tn": 8985,
+    "precision": 0.047380714047380715,
+    "recall": 0.6513761467889908,
+    "f1": 0.08833592534992224,
+    "flagged_share": 0.24854868137336208
+   },
+   "cost": {
+    "tp": 173,
+    "fp": 4855,
+    "fn": 45,
+    "tn": 6985,
+    "precision": 0.034407319013524264,
+    "recall": 0.7935779816513762,
+    "f1": 0.06595501334349982,
+    "flagged_share": 0.41698457455631116
+   }
+  },
+  "settings": {
+   "population": "non-fishing vessels (GFW cargo, bunker, other non-fishing and insufficient-data classes; GFW has no tanker class) seen in AIS presence in the configured areas (arabian_sea_north, arabian_sea_south, bay_of_bengal, persian_gulf, red_sea_gulf_of_aden, malacca_singapore, baltic_gulf_of_finland, black_sea_east, east_med_greece, gibraltar_ceuta, gulf_of_guinea_lome, yellow_sea_shandong) on any sample day in the 12 months before each cutoff",
+   "train_cutoff": "2023-07-01",
+   "test_cutoff": "2025-01-01",
+   "rolling_start": "2023-07-01",
+   "step_months": 6,
+   "test_from": "2025-01-01",
+   "test_until": "2025-07-01",
+   "score_cutoff": "2026-01-01",
+   "horizon_days": 180,
+   "lookback_days": 365,
+   "tankers_only": false,
+   "lockbox_id": "v1.3.2-det",
+   "event_span": [
+    "2019-01-02",
+    "2026-11-06"
+   ],
+   "drop": [
+    "sar_gaps_checked",
+    "sar_dark_detections",
+    "sar_any_dark"
+   ],
+   "fetch_check": {
+    "chosen": 10276,
+    "complete": 10276,
+    "complete_share_designated": 1.0,
+    "complete_share_other": 1.0
+   },
+   "identity_source": "AIS presence frame",
+   "test_kind": "rolling forward in time over half-year cutoffs (primary result: pooled folds)"
+  },
+  "gfw_match_rate_train": 1.0
+ }
+}

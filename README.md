@@ -40,7 +40,7 @@ streamlit run app/demo.py              # dashboard at http://localhost:8501
 uvicorn api.main:app --port 8000       # API: /vessel?imo=..., /vessel/report.pdf?imo=...
 ```
 
-`outputs/` and the data cache are not stored in this repository.
+`outputs/` holds only the run 22 files the app needs (models, scores, metrics, event and link tables); training feature tables and the data cache are not stored here. scikit-learn is pinned to 1.9.1, the version the models were trained with.
 
 ## Data licences
 
