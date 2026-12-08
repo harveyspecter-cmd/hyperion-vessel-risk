@@ -18,7 +18,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-st.set_page_config(page_title="HYPERION | Vessel Risk Intelligence", page_icon="⚓", layout="wide",
+st.set_page_config(page_title="HYPERION | Vessel Risk Intelligence", page_icon=str(Path(__file__).resolve().parent / "logo_mark.png"), layout="wide",
                    initial_sidebar_state="collapsed")
 OUT = Path(os.environ.get("HYPERION_OUTPUTS", str(ROOT / "outputs")))
 
@@ -149,7 +149,7 @@ LOGO = base64.b64encode((ROOT / "app" / "logo_mark.png").read_bytes()).decode() 
 dots = "".join(f'<i style="top:{12 + (k * 37) % 46}px;animation-duration:{14 + k * 3}s;animation-delay:-{k * 2.3}s"></i>' for k in range(9))
 st.markdown(f"""
 <div class="topbar"><div class="track">{dots}</div>
-  <div class="brand"><img src="data:image/png;base64,{LOGO}" style="width:36px;height:36px"><div class="nm">HYPERION</div><div class="sub">Vessel Risk Intelligence for marine underwriting</div></div>
+  <div class="brand"><img src="data:image/png;base64,{LOGO}" style="width:34px;height:34px;border-radius:8px"><div class="nm">HYPERION</div><div class="sub">Vessel Risk Intelligence for marine underwriting</div></div>
   <div class="meta-r"><span class="pill-preview">RESEARCH PREVIEW</span>Model run <b>22</b> &nbsp;|&nbsp; Saved fleet <b>{scores.imo.nunique():,}</b> vessels</div>
 </div>""", unsafe_allow_html=True)
 
