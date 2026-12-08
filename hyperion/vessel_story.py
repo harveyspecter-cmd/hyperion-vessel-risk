@@ -105,3 +105,47 @@ def reasons(drivers: list[dict], max_n: int = 4) -> list[str]:
     if not out:
         out.append("No signal differs strongly from the typical scored vessel.")
     return out
+
+
+# Screening checks, shown as OK / Warning / Critical in the style used by commercial vessel screening tools.
+# Thresholds are display rules chosen for readability, not calibrated model outputs.
+def _n(x):
+    v = _num(x)
+    return 0.0 if v is None else v
+
+
+def checks(features: dict, evidence: list) -> list[dict]:
+    f = features or {}
+    ev = evidence or []
+    det = [e for e in ev if e.get("kind") == "detention"]
+    san = [e for e in ev if e.get("kind") == "sanction"]
+    oth = [e for e in ev if e.get("kind") == "other_list_sanction"]
+
+    def row(name, status, detail, source):
+        return {"check": name, "status": status, "detail": detail, "source": source}
+
+    out = []
+    out.append(row("Sanctions lists (UK, EU, US)", "Critical" if san else "OK",
+                   f"Designated {san[-1]['date']}" if san else "No designation on record", "UK, EU DMA, OFAC"))
+    out.append(row("Other sanctions lists", "Warning" if oth else "OK",
+                   f"{len(oth)} listing(s)" if oth else "No listing on record", "OpenSanctions"))
+    w = _n(f.get("n_watch_port_visits"))
+    out.append(row("Calls at sanctioned or high-risk ports", "Critical" if w >= 5 else "Warning" if w > 0 else "OK",
+                   f"{int(w)} in 12 months" + (f", {int(_n(f.get('n_russia_port_visits')))} Russian" if _n(f.get('n_russia_port_visits')) else ""),
+                   "GFW port visits"))
+    d = len(det)
+    out.append(row("Port state detentions", "Critical" if d >= 2 else "Warning" if d == 1 else "OK",
+                   f"{d} on record" + (f", latest {det[-1]['date']}" if det else ""), "Tokyo MoU, Black Sea MoU"))
+    fl = _n(f.get("n_flags_3y"))
+    out.append(row("Flag and identity changes", "Critical" if fl >= 3 else "Warning" if fl == 2 else "OK",
+                   f"{int(fl)} flag(s), {int(_n(f.get('n_names_3y')))} name(s) in 3 years", "GFW AIS identity"))
+    g = _n(f.get("n_gaps_24h"))
+    out.append(row("AIS transmission gaps", "Critical" if g >= 3 else "Warning" if g >= 1 else "OK",
+                   f"{int(g)} gap(s) over 24 h; longest {_fmt(_num(f.get('gap_hours_max')), ' h')}", "GFW gap events"))
+    s = _n(f.get("sts_loitering_hours"))
+    out.append(row("Loitering in transfer areas", "Critical" if s >= 48 else "Warning" if s > 0 else "OK",
+                   f"{_fmt(s, ' h')} in 12 months", "GFW loitering events"))
+    o = _n(f.get("owner_peers_sanctioned"))
+    out.append(row("Owner network", "Warning" if o > 0 else "OK",
+                   f"{int(o)} sanctioned vessel(s) under the same owner" if o else "No sanctioned peer found", "GFW registry, sanctions lists"))
+    return out

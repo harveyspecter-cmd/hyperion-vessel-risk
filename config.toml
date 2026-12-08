@@ -55,6 +55,9 @@ max_vessels = 3000 # random subset; 0 means all chosen vessels (5.5 s each)
 
 [live]
 lookback_days = 365
+# Live lookups: spacing between GFW calls and whether to query GDELT news (slow; off for speed).
+seconds_between_calls = 1.0
+news = false
 
 [fleet]
 # Sanctions population frame from GFW AIS presence (see hyperion/fleet.py).

@@ -86,6 +86,9 @@ class Scorer:
         start = (date.today() - timedelta(days=self.cfg["live"]["lookback_days"] + 30)).isoformat()
         end = date.today().isoformat()
         client = gfw.client_from_env()
+        live = self.cfg.get("live", {})
+        # Live lookups: one request at a time, 1 s apart (GFW allows 50,000 a day); news is optional because GDELT is slow.
+        gfw.LIMITS["min_seconds_between_calls"] = float(live.get("seconds_between_calls", 1.0))
         found, status = asyncio.run(gfw.fetch_vessel(client, self.live_cache, start, end, g, imo=imo, mmsi=mmsi,
                                                      refresh=True))
         key = imo or f"mmsi_{mmsi}"
@@ -93,10 +96,12 @@ class Scorer:
         if status != "ok":
             return found, None
         name = self._name(found, data)
-        try:
-            data["news"] = news.fetch_one(found or "0000000", name, start, end)
-        except Exception:
-            data["news"] = None
+        data["news"] = None
+        if self.cfg.get("live", {}).get("news", False):
+            try:
+                data["news"] = news.fetch_one(found or "0000000", name, start, end)
+            except Exception:
+                data["news"] = None
         return found, data
 
     def _name(self, imo, data):
@@ -178,6 +183,7 @@ class Scorer:
         result["evidence"] = [{"date": str(r.d), "kind": r.kind, "authority": r.authority, "reason": r.reason}
                               for r in ev.sort_values("d").itertuples()]
         result["history"] = VS.history(result["features"], result["evidence"])
+        result["checks"] = VS.checks(result["features"], result["evidence"])
         lo = t - timedelta(days=self.cfg["live"]["lookback_days"])
         for g in data.get("gaps") or []:
             if (s := F._d(g.get("start"))) and lo <= s < t:
