@@ -12,6 +12,8 @@ HYPERION turns public AIS, sanctions and port state control records into a one-p
 | Sanctions designation | Forward test, UK, EU and US labels (942 positives) | 0.927 (0.918 to 0.936) |
 | Detention within 6 months | Forward test (218 positives) | 0.784 (0.753 to 0.815) |
 
+The app combines both models into a **HYPERION Vessel Score** (0 to 100: 60% sanctions percentile, 40% detention percentile; the weights are a design choice and the composite is not separately validated) and an underwriting action: Refer (85 and above), Review (70 to 84, or any critical screening check) or Standard.
+
 Labels are public proxies (designation, detention), not insured losses. Scores rank vessels; they are not probabilities of loss or underwriting advice.
 
 ## Contents

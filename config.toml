@@ -58,6 +58,7 @@ lookback_days = 365
 # Live lookups: spacing between GFW calls and whether to query GDELT news (slow; off for speed).
 seconds_between_calls = 1.0
 news = false
+cache_hours = 24      # reuse a vessel's live fetch for this long
 
 [fleet]
 # Sanctions population frame from GFW AIS presence (see hyperion/fleet.py).

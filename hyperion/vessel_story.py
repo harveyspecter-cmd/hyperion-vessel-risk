@@ -149,3 +149,47 @@ def checks(features: dict, evidence: list) -> list[dict]:
     out.append(row("Owner network", "Warning" if o > 0 else "OK",
                    f"{int(o)} sanctioned vessel(s) under the same owner" if o else "No sanctioned peer found", "GFW registry, sanctions lists"))
     return out
+
+
+# HYPERION Vessel Score: one 0 to 100 number that combines the two tested models.
+# Each model's percentile in the scored fleet is weighted (sanctions 60%, detention 40%). The component models are
+# tested on held-out data; the weights are a design choice and the composite itself has not been separately validated.
+SCORE_WEIGHTS = {"sanctions": 0.6, "detention_ais": 0.4}
+
+
+def vessel_score(scores: dict):
+    parts = {t: s["percentile"] for t, s in (scores or {}).items() if t in SCORE_WEIGHTS and "percentile" in s}
+    if any(s.get("status") == "already designated" for s in (scores or {}).values()):
+        return 100
+    if not parts:
+        return None
+    w = sum(SCORE_WEIGHTS[t] for t in parts)
+    return int(round(sum(SCORE_WEIGHTS[t] * p for t, p in parts.items()) / w))
+
+
+# Risk profile: where the vessel sits in the scored fleet on six verified-behaviour dimensions (0 = lowest, 100 = highest).
+PROFILE = {
+    "Sanctioned-port calls": ["n_watch_port_visits"],
+    "Identity changes": ["n_flags_3y", "n_names_3y"],
+    "AIS dark periods": ["n_gaps_24h", "gap_hours_max"],
+    "Loitering and transfers": ["loitering_hours", "n_encounters"],
+    "Inspection record": ["detentions_3y", "prior_detentions"],
+    "Owner network": ["owner_peers_sanctioned", "company_detentions_other"],
+}
+
+
+def risk_profile(features: dict, fleet) -> dict:
+    """fleet: a DataFrame of scored vessels with the same feature columns."""
+    out = {}
+    for dim, cols in PROFILE.items():
+        vals = []
+        for c in cols:
+            v = _num((features or {}).get(c))
+            if v is None or c not in fleet:
+                continue
+            col = fleet[c].dropna()
+            if len(col) == 0:
+                continue
+            vals.append(0.0 if v <= 0 else float((col < v).mean() * 100 + (col == v).mean() * 50))
+        out[dim] = round(max(vals), 0) if vals else 0.0
+    return out

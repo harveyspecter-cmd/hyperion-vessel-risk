@@ -89,8 +89,11 @@ class Scorer:
         live = self.cfg.get("live", {})
         # Live lookups: one request at a time, 1 s apart (GFW allows 50,000 a day); news is optional because GDELT is slow.
         gfw.LIMITS["min_seconds_between_calls"] = float(live.get("seconds_between_calls", 1.0))
+        key0 = imo or f"mmsi_{mmsi}"
+        ident = self.live_cache / key0 / "identity.json"
+        fresh = ident.exists() and (time.time() - ident.stat().st_mtime) < 3600 * float(live.get("cache_hours", 24))
         found, status = asyncio.run(gfw.fetch_vessel(client, self.live_cache, start, end, g, imo=imo, mmsi=mmsi,
-                                                     refresh=True))
+                                                     refresh=not fresh))
         key = imo or f"mmsi_{mmsi}"
         data = gfw.load_cache(key, self.live_cache)
         if status != "ok":
@@ -111,6 +114,24 @@ class Scorer:
             if b.get("ship_name") or b.get("n_ship_name"):
                 return b.get("ship_name") or b.get("n_ship_name")
         return None
+
+    # ---------- fleet-wide state, computed once per scoring date (speeds up repeat lookups) ----------
+    def _memo(self, key, fn):
+        if not hasattr(self, "_cache_state"):
+            self._cache_state = {}
+        if key not in self._cache_state:
+            self._cache_state[key] = fn()
+        return self._cache_state[key]
+
+    def _fleet_state(self, t, mc):
+        def build():
+            all_ev = self.events.copy(); all_ev["d"] = pd.to_datetime(all_ev.date, errors="coerce").dt.date
+            fs = all_ev[(all_ev.kind == "sanction") & all_ev.d.notna()].groupby("imo")["d"].min()
+            owners = {i: F._owners_at({"registry_owners": o}, t) for i, o in self.owner_index.items()}
+            net = F.network_state(list(owners), list(owners.values()), fs, self.links, self.cache, t,
+                                  mc["strict_links"], extra_owners=owners)
+            return all_ev, fs, owners, net
+        return self._memo(("fleet", t), build)
 
     # ---------- scoring ----------
     def lookup(self, imo=None, mmsi=None, offline=False, t: date | None = None):
@@ -133,11 +154,7 @@ class Scorer:
         row["prior_detentions"] = int((ev.kind == "detention").sum())
         first_s = ev[ev.kind == "sanction"].d.min() if (ev.kind == "sanction").any() else None
         row["sanctioned_before_t"] = int(first_s is not None)
-        all_ev = self.events.copy(); all_ev["d"] = pd.to_datetime(all_ev.date, errors="coerce").dt.date
-        fs = all_ev[(all_ev.kind == "sanction") & all_ev.d.notna()].groupby("imo")["d"].min()
-        owners = {i: F._owners_at({"registry_owners": o}, t) for i, o in self.owner_index.items()}
-        net = F.network_state(list(owners), list(owners.values()), fs, self.links, self.cache, t,
-                              mc["strict_links"], extra_owners=owners)
+        all_ev, fs, owners, net = self._fleet_state(t, mc)
         for col, vals in F.network_features([imo], [row["_owners"]], net).items():
             row[col] = vals[0]
         oth = all_ev[(all_ev.kind == "other_list_sanction") & all_ev.d.notna()]
@@ -146,7 +163,7 @@ class Scorer:
         peers = set().union(*(net["owner_vessels"][o] for o in row["_owners"])) if row["_owners"] else None
         row["owner_peers_other_list"] = (len(peers & other_before - {imo}) if peers is not None else None)
         if self.company_events is not None:
-            cst = F.company_state(self.links, self.company_events, self.events, t)
+            cst = self._memo(("company", t), lambda: F.company_state(self.links, self.company_events, self.events, t))
             for col, vals in F.company_features([imo], cst, t).items():
                 row[col] = vals[0]
 

@@ -73,6 +73,9 @@ def render(r) -> bytes:
             el.append(Paragraph("&bull; " + line, small))
     # 3. Scores last.
     el.append(Paragraph("3. Scores", ss["Heading3"]))
+    if r.get("vessel_score") is not None:
+        el.append(Paragraph(f"<b>HYPERION Vessel Score: {r['vessel_score']} / 100</b> (weighted rank across both models: "
+                            "sanctions 60%, detention 40%; the weights are a design choice).", small))
     rows = [["Model", "Band", "Percentile in scored fleet", "Held-out AUC"]]
     for task, s in r["scores"].items():
         if "score" in s:
