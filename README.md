@@ -1,0 +1,47 @@
+# HYPERION: vessel risk file for Indian marine underwriters
+
+Author: Sushant Gaurav, BPGP 2025-27, IIM Ahmedabad. Project course with IIMA Ventures (CIIE), Imagining the Future.
+
+HYPERION turns public AIS, sanctions and port state control records into a one-page vessel file for hull and war underwriters: verified history first, plain reasons second, a tested risk ranking last.
+
+## Results
+
+| Model | Test | ROC AUC (95% CI) |
+| --- | --- | --- |
+| Sanctions designation, 12 months | Sealed lock-box, pre-registered grade GOOD (35 positives) | 0.951 (0.915 to 0.980) |
+| Sanctions designation | Forward test, UK, EU and US labels (942 positives) | 0.927 (0.918 to 0.936) |
+| Detention within 6 months | Forward test (218 positives) | 0.784 (0.753 to 0.815) |
+
+Labels are public proxies (designation, detention), not insured losses. Scores rank vessels; they are not probabilities of loss or underwriting advice.
+
+## Contents
+
+| Path | What it is |
+| --- | --- |
+| `docs/HYPERION_Project_Report.pdf` | Full project report |
+| `docs/HYPERION_CIIE_Defence_Deck.pptx` | Workshop 3 defence deck with speaker notes |
+| `docs/HYPERION_One_Page_Summary.pdf` | One-page summary |
+| `docs/MODEL_DEVELOPMENT_HISTORY.md` | How the models were developed, including failed runs |
+| `docs/TECHNICAL_README.md` | Pipeline, data layers, evaluation and deployment detail |
+| `docs/survey/HM_Underwriter_Survey.gs` | Google Apps Script that builds the underwriter survey form (no responses) |
+| `run_all.py`, `fetch_open_data.py`, `hyperion/` | Data pipeline, features, models, self-audit |
+| `app/demo.py`, `api/main.py` | Streamlit dashboard and FastAPI service |
+| `tools/` | Timing against the 60-second target; pilot sample reports |
+| `config.toml` | Settings and pre-registered test grades |
+
+## Run
+
+```
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.txt
+export GFW_API_TOKEN=your_token
+python run_all.py --skip-news          # builds outputs/ (models, scores, report)
+streamlit run app/demo.py              # dashboard at http://localhost:8501
+uvicorn api.main:app --port 8000       # API: /vessel?imo=..., /vessel/report.pdf?imo=...
+```
+
+`outputs/` and the data cache are not stored in this repository.
+
+## Data licences
+
+Global Fishing Watch and OpenSanctions data are licensed for non-commercial use. This repository is private research work; a commercial product needs commercial licences.

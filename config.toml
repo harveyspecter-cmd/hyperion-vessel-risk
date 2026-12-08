@@ -1,0 +1,261 @@
+# HYPERION real-data pipeline settings.
+# Dates are ISO yyyy-mm-dd. Change them here, never inside the code.
+
+[paths]
+raw_dir = "data/raw"          # OpenSanctions downloads
+gfw_cache = "data/gfw_cache"  # one JSON per vessel and dataset, resumable
+live_cache = "data/live_cache"
+out_dir = "outputs"
+
+[opensanctions]
+# Free for non-commercial use (CC BY-NC 4.0). Commercial use needs a licence.
+base_url = "https://data.opensanctions.org/datasets/latest"
+population_dataset = "tokyo_mou_psc"     # vessels inspected under the Tokyo MoU
+detention_dataset = "tokyo_mou_detention" # Tokyo MoU detention list
+sanctions_dataset = "maritime"           # sanctioned vessels and linked parties
+
+[gfw]
+# Token from https://globalfishingwatch.org/our-apis/tokens, set as env var GFW_API_TOKEN.
+history_start = "2022-01-01"
+history_end = "2026-10-31"
+# Rate limits (v1.2.1, after GFW's rate-limit notice of 11 Nov 2026): one request at a time, a pause between calls,
+# a long wait after a rate-limit reply, a full stop after repeated ones or a rejected token, and a per-run budget.
+# A stopped run resumes from the cache when rerun.
+concurrency = 1
+min_seconds_between_calls = 2.0  # GFW limit 50,000 a day (reply of 27 Nov 2026)
+max_calls_per_run = 4000
+max_consecutive_rate_limits = 3
+rate_limit_wait_seconds = 120
+# v1.4: satellite check of loitering inside ship-to-ship transfer areas ([sts_hubs]) for unmatched radar detections.
+sts_sar = true
+sts_sar_max_events = 6
+# Cap on vessels sent to GFW. All label-positive vessels are always kept,
+# negatives are sampled to fill the cap. ROC AUC does not depend on class ratio.
+max_vessels = 6000        # cap for the sanctions population when negative_sampling is "seeded"
+# "hash" (from v1.1): every later-designated vessel kept; others kept by a fixed hash of the IMO at negative_rate,
+# one rate for all areas. Already-cached vessels are reused, never fetched twice.
+negative_sampling = "hash"
+negative_rate = 0.2
+detention_sample = 3000   # random vessels for the detention model
+random_seed = 20261106
+# SAR dark-vessel checks at AIS gaps (GFW 4Wings SAR presence, unmatched detections).
+# Off from v1.1: the SAR layer added 0.000 AUC in every clean run, and it is the slowest fetch.
+sar_enabled = false
+sar_gaps_per_year = 2
+sar_min_gap_hours = 12
+sar_box_pad_deg = 0.25
+sar_box_max_deg = 3.0
+sar_max_days = 30
+
+[news]
+# GDELT DOC 2.0 API, one query per vessel, cached. GDELT asks for at most one call per 5 s.
+enabled = true
+seconds_between_calls = 8
+max_vessels = 3000 # random subset; 0 means all chosen vessels (5.5 s each)
+
+[live]
+lookback_days = 365
+
+[fleet]
+# Sanctions population frame from GFW AIS presence (see hyperion/fleet.py).
+cache = "data/fleet_cache"
+sample_days_per_year = 24
+window_days = 2
+# GFW AIS presence vessel classes. GFW has no separate tanker class: tankers sit inside "cargo".
+presence_filters = ["vessel_type in ('cargo','bunker')"]
+# "cached_only": identity lookups before sampling only for vessels already cached; new vessels get theirs
+# with the full fetch, and only if sampled.
+identity_prepass = "cached_only"
+# Added in v1.2. A probe of 200 designated vessels missing from the frame found 192 typed by GFW as
+# OTHER_NON_FISHING (GFW has no tanker type), so the cargo and bunker filter left most of the shadow fleet out.
+# Stored as separate presence files with this suffix; the cargo and bunker files are reused unchanged.
+[[fleet.extra_presence]]
+suffix = "onf"
+filters = ["vessel_type in ('other_non_fishing','other','insufficient_data')"]
+
+[fleet.areas]
+# [west, south, east, north] in degrees
+arabian_sea_north = [55.0, 15.0, 78.0, 27.0]
+arabian_sea_south = [50.0, 3.0, 78.0, 15.0]
+bay_of_bengal = [78.0, 3.0, 95.0, 23.0]
+# Supply routes for India's crude and product imports, including ship-to-ship transfer hubs.
+persian_gulf = [47.0, 23.0, 57.0, 30.5]
+red_sea_gulf_of_aden = [32.0, 10.0, 52.0, 24.0]
+malacca_singapore = [95.0, 0.0, 106.0, 8.0]
+# Added in v1.1: shadow-fleet corridors and transfer areas outside India's approaches (boxes are my approximations).
+baltic_gulf_of_finland = [22.0, 59.0, 30.5, 60.8]
+black_sea_east = [35.5, 43.0, 40.5, 46.0]
+east_med_greece = [21.0, 35.0, 24.5, 38.0]
+gibraltar_ceuta = [-6.5, 35.5, -4.5, 36.5]
+gulf_of_guinea_lome = [0.5, 5.0, 3.0, 6.5]
+yellow_sea_shandong = [119.0, 35.0, 123.0, 38.5]
+
+[sts_hubs]
+# Ship-to-ship transfer areas named in public reporting on the shadow fleet. [west, south, east, north];
+# my approximate boxes, used only to count loitering inside them.
+laconian_gulf = [22.3, 36.2, 23.3, 36.9]
+messenian_gulf_kalamata = [21.8, 36.7, 22.2, 37.05]
+ceuta = [-5.5, 35.8, -5.1, 36.0]
+lome_offshore = [1.0, 5.8, 1.6, 6.2]
+sohar_offshore = [56.6, 24.2, 57.2, 24.6]
+fujairah_khor_fakkan = [56.3, 24.9, 56.8, 25.5]
+malaysia_eopl = [104.3, 1.2, 105.0, 1.6]
+kerch_taman = [36.3, 44.9, 36.9, 45.5]
+
+[task.sanctions]
+# Label: first sanction designation of the vessel falls inside [cutoff, cutoff + horizon).
+# Vessels already designated before the cutoff are removed from that cutoff's population.
+# "complete_year": test on the last calendar year whose count of dated first designations is
+# at least half the mean of the two years before it (labels judged complete by count, not by
+# model results); train on the year before. Set explicit dates to override.
+# population = "gfw_frame" (merchant vessels seen near India in the year before each cutoff, needs GFW)
+# or "tokyo" (vessels inspected under the Tokyo MoU, biased against the shadow fleet).
+population = "gfw_frame"
+# label_source = "uk": outcome is designation on the UK Sanctions List, dated by its official
+# "Date Designated" field (runs 8 to 15).
+# "multi" (from v1.1): first designation on the UK list (Date Designated), the EU list (DMA date of application)
+# or the US list (OFAC records with a published start or listing date in OpenSanctions). Vessels listed by the
+# EU or US without a published date are removed, as their outcome date is unknown.
+label_source = "multi"
+us_authority_regex = "OFAC|Foreign Assets|Treasury"
+eu_authority_regex = "European|EU "
+# Fields from today's GFW registry snapshot (tonnage, build year, registry owners). Their coverage differs
+# for vessels sanctioned since, so their availability can reveal later events. Excluded from this model.
+exclude_features = ["log_gt", "log_dwt", "age_years", "owner_fleet_size", "owner_peers_sanctioned",
+                    "owner_peers_other_list"]
+# "rolling": half-year cutoffs from rolling_start; every cutoff from test_from whose 12-month label window
+# has closed is a test fold, trained on all earlier cutoffs whose label windows closed before it.
+# The primary result pools the test folds. "complete_year" is the earlier single-year design.
+train_cutoff = "rolling"
+test_cutoff = "rolling"
+rolling_start = "2023-07-01"
+step_months = 6
+test_from = "2025-01-01"
+score_cutoff = "2026-01-01"
+horizon_days = 365
+lookback_days = 365
+tankers_only = false   # GFW cannot separate tankers from cargo ships; all merchant vessels near India
+
+[extra_detentions]
+# v1.3.1: Black Sea MoU monthly detention lists (data/raw/bsmou/*.pdf, fetch with: python fetch_open_data.py --only bsmou)
+bsmou = true
+# v1.3.2: Paris MoU monthly detention lists (data/raw/parismou/*.pdf, fetch with: python fetch_open_data.py --only parismou)
+parismou = false  # off after run 21: lists cover Jan to Jun 2024 only, which labels training and test unevenly
+
+[task.detention_ais]
+# v1.3-lite, pre-registered on 16 Nov 2026 before any v1.3 run. Outcome: any Tokyo MoU detention dated in
+# [cutoff, cutoff + 180 days). Population: uniform IMO-hash sample of the AIS frame (no designation-based extras),
+# all already fetched. Rolling cutoffs as for sanctions; development tests 2025-01-01 and 2025-07-01 only.
+# Lock-box: cutoff 2026-01-01 on the v1.2 lock-box vessels (never in any detention evaluation), graded by [prereg],
+# written to LOCKBOX_v1.3-det.json. Registry fields (tonnage, build year) are kept; the leak check reports
+# whether their availability differs by outcome.
+population = "gfw_frame"
+train_cutoff = "rolling"
+test_cutoff = "rolling"
+rolling_start = "2023-07-01"
+step_months = 6
+test_from = "2025-01-01"
+test_until = "2025-07-01"
+score_cutoff = "2026-01-01"
+horizon_days = 180
+lookback_days = 365
+tankers_only = false
+lockbox_id = "v1.3.2-det"  # v1.3.1 adds Black Sea MoU detentions to the outcome; the v1.3 lock-box was never opened
+
+[task.detention]
+# mode = "inspection": one row per vessel's latest Tokyo MoU inspection; label is a
+# detention on that inspection date; features use only information dated before it.
+# Train on earlier inspections, test on the latest test_fraction by date.
+# mode = "cutoff": the older design (detention within horizon after one cutoff date).
+mode = "inspection"
+test_fraction = 0.33
+train_cutoff = "auto"
+test_cutoff = "auto"
+score_cutoff = "auto"
+horizon_days = 180
+lookback_days = 365
+tankers_only = false
+
+[model]
+target_auc = 0.80
+select_layers = true   # drop data layers that lower cross-validated AUC on training rows only
+cv_folds = 5
+bootstrap_reps = 1000
+# Only company links whose start date is before the cutoff are used.
+# Undated links would leak present-day knowledge into the past.
+strict_links = true
+# Company links used as features. Only routinely collected inspection-regime links:
+# links in the sanctions collection exist mostly because a vessel was later
+# investigated or designated, which would leak the outcome.
+feature_link_datasets = ["tokyo_mou_psc", "tokyo_mou_detention"]
+min_link_year = 1990
+# OpenSanctions "first_seen" is the date its crawler first saw a record, not the
+# designation or detention date. Off by default so labels are not misdated.
+allow_first_seen_dates = "validate"
+# First-seen dates are validated and used only from this date. Earlier designations often predate
+# the crawler's coverage of a source, so their first-seen dates run late. Set after run 7 showed only
+# 35% agreement when validated from 2023.
+first_seen_valid_from = "2024-01-01"
+# "validate": for sanctioned vessels that also have a published designation date, measure
+# how far OpenSanctions' first-seen date falls from it. If at least 80% are within 30 days
+# (on 30 or more vessels), first-seen dates are used for vessels that have no other date.
+# Cost of missing a vessel later designated, as a multiple of one false referral to an underwriter.
+# MY ASSUMPTION, not from an insurer. Used only to pick a second cutoff on training predictions.
+cost_miss_vs_false_alarm = 100
+watch_port_countries = ["RUS", "IRN", "VEN", "SYR", "PRK"]
+
+[audit]
+# Self-audit thresholds. Set once, before seeing results; do not tune them to a run.
+max_availability_gap = 0.05   # A1: drop a source if its availability differs by this much between outcomes
+# A2: label-shuffle test. v1.0 used a fixed tolerance of 0.1 over 3 shuffles. That ignored how few positives a
+# test window has: with 15 to 21 positives a random score's AUC has a standard deviation near 0.07, so run 13
+# failed on noise (0.349 and 0.616, in opposite directions). Changed in v1.0.1, before any lock-box opening, to a
+# one-sided test against the analytic noise width.
+null_fail_sd = 3      # (v1.0.1 to v1.2.1) fail if the mean null AUC is more than 3 noise widths above 0.5
+# v1.2.2, changed after run 17 and before any lock-box opening: a tree fitted to random labels with a rare outcome
+# scores dense and sparse regions differently, so the null mean can sit away from 0.5 without any leak (run 17:
+# 0.465 in one window, 0.583 in the other). A2 now fails only above null_hard_fail_auc (a code fault) and is a
+# caution otherwise. The fetch-timing asymmetry found after run 17 is tested directly by A7.
+null_hard_fail_auc = 0.70
+max_fetch_drop = 0.05   # A7: fail if AUC on vessels fetched on the positives' main days is this much lower
+fetch_core_share = 0.9  # A7: the fetch days holding this share of test positives
+null_caution_sd = 2   # caution if more than 2 noise widths away in either direction
+null_reps = 20
+single_feature_auc = 0.85     # A3: features this strong alone need a stated reason
+max_seed_spread = 0.03        # A5
+min_test_positives = 15       # A4: per test window
+min_complete_share = 0.95     # A4: share of chosen vessels with a complete AIS fetch, per outcome
+max_complete_gap = 0.05       # A4: gap in that share between outcomes
+
+[audit.known_signals]
+# Strong single features with a real-world reason. Each entry must be a reason, not a result.
+share_watch_port_visits = "UK designations since 2022 target vessels moving Russian, Iranian and similar cargoes; calls at those countries' ports are that activity"
+n_watch_port_visits = "same as share_watch_port_visits"
+n_russia_port_visits = "UK shadow-fleet designations target vessels carrying Russian oil"
+
+[lockbox]
+# Sanctions lock-boxes. v1.1 (one positive, no evidence) and v1.2 (opened 16 Nov 2026, AUC 0.951, GOOD) are kept
+# as LOCKBOX_v1.1.json and LOCKBOX_v1.2.json.
+# v1.4, pre-registered on 27 Nov 2026 before any v1.4 run: time-based. Cutoff 2026-07-01, outcome = first UK, EU or
+# US (OFAC Recent Actions date) designation within the sanctions horizon after it, all vessels in the population.
+# Trained on cutoffs whose label windows closed by then. It stays closed until outcomes are observed through the
+# full window (data must reach cutoff + horizon), and needs at least 30 positives. Same grade rules.
+id = "v1.4"
+cutoff = "2026-07-01"
+horizon_days = 180   # outcome window for the v1.4 lock-box: designations from 2026-07-01 to 2026-12-28
+untouched_vessels = false
+# The detention lock-box (v1.3.2-det, never opened) keeps its own definition: the v1.2 untouched-vessel half.
+detention_untouched = true
+seen_filter_sets = ["base"]
+seen_areas = []
+
+[prereg]
+# Judged on the lock-box only. Set before any v1.2 run. v1.2 adds a positive minimum to AVERAGE: run 16 showed a
+# grade can otherwise rest on one positive.
+good_min_auc = 0.80
+good_min_lower_ci = 0.70
+good_min_positives = 30
+good_requires_margin_over_rule = true   # lower 95% bound of the margin over the one-feature rule above 0
+average_min_auc = 0.70
+average_min_lower_ci = 0.55
+average_min_positives = 30
