@@ -279,7 +279,7 @@ def render(r):
                      f'<div class="gauge-t" style="margin-top:8px"><div class="p">{ordinal(pct)}</div><div class="small">percentile</div></div>'
                      f'<div class="bar"><div class="dot" style="left:calc({pct:.1f}% - 2px)"></div></div>'
                      f'<div class="scale"><span>0</span><span>70</span><span>85</span><span>100</span></div>'
-                     + (f'<div class="small" style="margin-top:8px">Held-out AUC {auc:.3f}</div>' if auc else "") + "</div>",
+                     + (f'<div class="small" style="margin-top:8px">Forward-test AUC, latest window {auc:.3f}</div>' if auc else "") + "</div>",
                      unsafe_allow_html=True)
     g[2].markdown('<div class="card" style="min-height:170px"><div class="card-h">Screening checks</div><div class="sum">'
                   + "".join(f'<div style="background:{STATUS[k][1]}"><div class="n" style="color:{STATUS[k][0]}">{n[k]}</div>'
