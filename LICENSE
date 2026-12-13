@@ -1,0 +1,62 @@
+================================================================================
+PROPRIETARY SOFTWARE LICENSE & COPYRIGHT NOTICE
+================================================================================
+
+Copyright (c) 2026 Sushant Gaurav (BPGP 2025-27, IIMA). 
+All Rights Reserved.
+
+1. OWNERSHIP AND INTELLECTUAL PROPERTY
+This software, including its source code, object code, algorithms, architecture, 
+database schemas, documentation, user interfaces, and associated media (collectively 
+referred to as the "Software"), is the sole and exclusive intellectual property of 
+Sushant Gaurav (BPGP 2025-27, Indian Institute of Management Ahmedabad - IIMA) 
+("Author"). The Software is protected by Indian and international copyright laws, 
+intellectual property treaties, and trade secret laws.
+
+2. STRICT PROHIBITION OF UNAUTHORIZED USE
+Unless expressly authorized in a prior written agreement signed by the Author, 
+no person or entity is granted any license, right, or permission to:
+  a) Copy, reproduce, duplicate, or clone the Software in whole or in part;
+  b) Modify, adapt, translate, alter, or create derivative works based upon the 
+     Software;
+  c) Distribute, publish, display, sublicense, rent, lease, lend, sell, or 
+     otherwise transfer the Software to any third party;
+  d) Reverse engineer, decompile, disassemble, or attempt to derive the source 
+     code, underlying ideas, or algorithms of the Software;
+  e) Use the Software, in whole or in part, to train, fine-tune, or validate any 
+     artificial intelligence (AI) or machine learning (ML) models;
+  f) Remove, obscure, or alter any copyright, trademark, or proprietary notices 
+     contained within the Software.
+
+3. PUBLIC VISIBILITY
+The Software is made publicly visible for academic review of the IIMA Ventures 
+(CIIE) course project HYPERION and for verifying the results in its technical 
+report. Viewing the Software, and running it solely to reproduce those results, 
+is permitted. Public visibility grants no other right: every restriction in 
+Section 2 continues to apply, and the Software remains the proprietary 
+intellectual property of the Author.
+
+4. THIRD-PARTY DATA
+Data from Global Fishing Watch, OpenSanctions and other public sources used or 
+stored by the Software remain subject to their own licences, several of which 
+permit non-commercial use only. This licence covers the Author's code and 
+documentation, not third-party data.
+
+5. DISCLAIMER OF WARRANTIES
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE 
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION 
+OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE 
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+6. RESERVATION OF RIGHTS AND ENFORCEMENT
+All rights not expressly granted herein are strictly reserved by Sushant Gaurav. 
+Any unauthorized use, reproduction, or distribution of this Software constitutes 
+a violation of applicable copyright laws and will be subject to civil and 
+criminal legal remedies to the fullest extent permitted by law.
+
+For licensing inquiries or written permissions, contact:
+Sushant Gaurav (BPGP 2025-27, IIMA)
+GitHub: https://github.com/harveyspecter-cmd
+================================================================================

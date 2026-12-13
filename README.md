@@ -46,4 +46,8 @@ uvicorn api.main:app --port 8000       # API: /vessel?imo=..., /vessel/report.pd
 
 ## Data licences
 
-Global Fishing Watch and OpenSanctions data are licensed for non-commercial use. This repository is private research work; a commercial product needs commercial licences.
+Global Fishing Watch and OpenSanctions data are licensed for non-commercial use. This repository is academic research work; a commercial product needs commercial licences.
+
+## Licence
+
+Copyright (c) 2026 Sushant Gaurav (BPGP 2025-27, IIMA). All rights reserved. The code is publicly visible for academic review and for reproducing the reported results only; see [LICENSE](LICENSE). Third-party data keep their own licences.

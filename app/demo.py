@@ -489,5 +489,5 @@ with tab_method:
         with st.expander("Full model report (run 22)"):
             st.markdown((OUT / "REPORT.md").read_text())
 
-st.markdown(f'<div class="foot">{esc(CAVEAT)} Built by Sushant Gaurav, IIM Ahmedabad, as an IIMA Ventures (CIIE) project.</div>',
+st.markdown(f'<div class="foot">{esc(CAVEAT)} Built by Sushant Gaurav, IIM Ahmedabad, as an IIMA Ventures (CIIE) project. Code (c) 2026 Sushant Gaurav, all rights reserved; publicly visible for academic review only (see LICENSE).</div>',
             unsafe_allow_html=True)
