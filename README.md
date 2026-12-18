@@ -26,6 +26,7 @@ Labels are public proxies (designation, detention), not insured losses. Scores r
 | `docs/submission/HYPERION_Project_Meeting_Record_Sushant_Gaurav.pdf` (.docx) | Project Meeting Record |
 | `docs/submission/HYPERION_Undertaking_Sushant_Gaurav.pdf` (.docx) | Undertaking |
 | `docs/submission/HYPERION_Project_Work_and_Hours.xlsx` | Project work log and hours against the 90-hour plan |
+| `docs/submission/Hyperion_Landscaping_BPGP2026_v6.xlsx` | Workshop 1 landscaping workbook (3 tabs in the course prompts format, 51 sources, 7 Oct 2026) |
 | `docs/HYPERION_CIIE_Defence_Deck.pptx` | Workshop 3 defence deck with speaker notes |
 | `docs/HYPERION_One_Page_Summary.pdf` | One-page summary |
 | `docs/MODEL_DEVELOPMENT_HISTORY.md` | How the models were developed, including failed runs |
