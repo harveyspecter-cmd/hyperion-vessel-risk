@@ -21,6 +21,11 @@ Labels are public proxies (designation, detention), not insured losses. Scores r
 | Path | What it is |
 | --- | --- |
 | `docs/HYPERION_Project_Report.pdf` | Full project report |
+| `docs/submission/HYPERION_Project_Report_Sushant_Gaurav.pdf` | Project Report as submitted to the Program Office (18 Dec 2026) |
+| `docs/submission/HYPERION_Two_Page_Abstract_Sushant_Gaurav.pdf` (.docx) | Two-Page Abstract |
+| `docs/submission/HYPERION_Project_Meeting_Record_Sushant_Gaurav.pdf` (.docx) | Project Meeting Record |
+| `docs/submission/HYPERION_Undertaking_Sushant_Gaurav.pdf` (.docx) | Undertaking |
+| `docs/submission/HYPERION_Project_Work_and_Hours.xlsx` | Project work log and hours against the 90-hour plan |
 | `docs/HYPERION_CIIE_Defence_Deck.pptx` | Workshop 3 defence deck with speaker notes |
 | `docs/HYPERION_One_Page_Summary.pdf` | One-page summary |
 | `docs/MODEL_DEVELOPMENT_HISTORY.md` | How the models were developed, including failed runs |
